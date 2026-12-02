@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Python_API</AssemblyName>
+  </PropertyGroup>
+
+  <Import Project="..\Shared\Pyton_API\Pyton_API.projitems" Label="Shared" />
+
+</Project>

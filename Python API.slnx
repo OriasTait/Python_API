@@ -1,0 +1,26 @@
+<Solution>
+  <Folder Name="/Docs/" />
+  <Folder Name="/Docs/Development/">
+    <File Path="Docs/Development/2 Do.md" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/SRC/" />
+  <Folder Name="/SRC/Python_API .NET/">
+    <Project Path="SRC/Python_API_NET/Python_API_NET.csproj" Id="b786a382-74e3-4888-8bf3-bf6b96d48f33" />
+  </Folder>
+  <Folder Name="/SRC/Python_API_NET_Standard/">
+    <Project Path="SRC/Python_API_NET_Standard/Python_API_NET_Standard.csproj" Id="6ae1d0c2-5d9b-402d-8dc8-958c28fe5188" />
+  </Folder>
+  <Folder Name="/SRC/Shared/">
+    <Project Path="SRC/Shared/Pyton_API/Python_API.shproj" Id="c6eb148b-e3df-40cc-9ad0-9404d8e5080e" />
+  </Folder>
+  <Folder Name="/Tests/" />
+  <Folder Name="/Tests/Python_API NET Standard/">
+    <Project Path="Tests/Python_API NET Standard/Python_API NET Standard.csproj" Id="027fca65-e97f-41a1-9996-99852acfd96a" />
+  </Folder>
+  <Folder Name="/Tests/Python_API NET/">
+    <Project Path="Tests/Python_API NET/Python_API NET.csproj" Id="bd828ae0-2d37-4a36-baa4-2db99934815b" />
+  </Folder>
+</Solution>
