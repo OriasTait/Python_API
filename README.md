@@ -6,6 +6,26 @@ and invoke scripts without requiring a separate Python installation on the targe
 The Python_API library assumes that the Python runtime is located in the root of the application
 directory in a folder named `Python`.
 
+# Projects - Libraries
+## ./SRC/Python_API_NET
+This project contains the methods for invoking Python scripts from C#, providing an Application
+Programming Interface (API) for Python script execution.  This is compiled against .NET 10 and
+can be referenced by other .NET projects.
+
+This creates the class library Python_API.
+
+## ./SRC/Python_API_NET_Standard
+This project contains the methods for invoking Python scripts from C#, providing an Application
+Programming Interface (API) for Python script execution.  This is compiled against .NET
+Standard 2.1 and can be referenced by other .NET standard projects.
+
+This creates the class library Python_API.
+
+# Projects - Shared
+## ./SRC/Shared/Python_API
+This project contains the shared methods for invoking Python scripts from C#, providing a single
+source for the code used in the other projects.
+
 # Projects - Testing
 Because the Python_API library assumes that the Python runtime is located in the root of the
 application directory in a folder named `Python`, each project ensures that the Python runtime

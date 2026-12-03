@@ -10,19 +10,12 @@ namespace Orias_Python_API
         //=============
         // Fields
         //=============
-        // Centralized Python configuration (initialized in Initialize_Python)
+        // Python Environment Variables
         private string Python_Home = string.Empty;
         private string Python_Lib = string.Empty;
         private string Python_Exe = string.Empty;
 
-        private enum Python_States
-        {
-            Uninitialized,
-            Initialized,
-            Error
-        }
-
-        // Processing Information
+        // Error Message
         private string _Error_Message = string.Empty;
         public string Error_Message
         {
@@ -30,7 +23,14 @@ namespace Orias_Python_API
             set { _Error_Message = value; }
         }
 
-        // The state of the Python environment
+        // Python State
+        private enum Python_States
+        {
+            Uninitialized,
+            Initialized,
+            Error
+        }
+
         private Python_States _Python_State;
 
         public string Python_State
