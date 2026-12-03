@@ -5,6 +5,17 @@ namespace Python_API_NET
     class Program
     {
         static void Main(/*string[] args*/)
+        /*
+        =======================================================================================
+        PURPOSE:
+        This program is a test of the Orias_Python_API library.
+        ---------------------------------------------------------------------------------------
+        NOTES:
+        - This program is a .NET test of the Orias_Python_API library.
+        ---------------------------------------------------------------------------------------
+        OUTPUT:
+        =======================================================================================
+        */
         {
             //=============
             // Variables - Standard
@@ -21,8 +32,17 @@ namespace Python_API_NET
             //=============
             My_Python.Initialize();
 
-            Console.WriteLine($"Python State: {My_Python.Python_State}");
-            Console.WriteLine($"Python Error Message: {My_Python.Error_Message}");
+            // Validate the Python environment initialization
+            if (My_Python.Python_State == "Initialized")
+            {
+                Console.WriteLine("Python environment initialized successfully.");
+                // Execute Python Script or perform other operations here
+            }
+            else
+            {
+                Console.WriteLine($"Python State: {My_Python.Python_State}");
+                Console.WriteLine($"Python Error Message: {My_Python.Error_Message}");
+            }
 
             //=============
             // Cleanup Environment
