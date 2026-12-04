@@ -1,6 +1,5 @@
-Run a couple of Python Scripts
-- Where to pull the Python Scripts from?
-- How to ensure that the Python Scripts are copied to the output directory during the build process?
+Update README.md
+- New method: Run_Script
 
 =============
 

@@ -45,6 +45,19 @@ following in the project file:
 If you are using a different version of Python, you will need to update the path in the project
 file to point to the correct version/location.
 
+The same concept is used to copy the Python scripts to the output directory during the build process.
+This is done by including the following in the project file:
+```xml
+	<ItemGroup>
+		<!-- Copy Python scripts from ./Scripts/Python directory to output directory -->
+		<None Include="..\..\Scripts\Python\**\*">
+			<Link>Scripts\Python\%(RecursiveDir)%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<TargetPath>Scripts\Python\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+		</None>
+	</ItemGroup>
+```
+
 **NOTES**
 1. The Python_API library is built to work with Python 3.13.7, but it will work with other versions
    of Python.

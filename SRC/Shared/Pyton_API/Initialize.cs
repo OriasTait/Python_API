@@ -7,6 +7,39 @@ namespace Orias_Python_API
 {
     public partial class Python_API
     {
+        //=============
+        // Python Environment Class Fields
+        //=============
+        private string Python_Home = string.Empty;
+        private string Python_Lib = string.Empty;
+        private string Python_Exe = string.Empty;
+
+        // Error Message
+        private string _Error_Message = string.Empty;
+        public string Error_Message
+        {
+            get { return _Error_Message; }
+            //set { _Error_Message = value; }
+        }
+
+        // Python State
+        private enum Python_States
+        {
+            Uninitialized,
+            Initialized,
+            Error
+        }
+
+        private Python_States _Python_State;
+
+        public string Python_State
+        {
+            get
+            {
+                return _Python_State.ToString();
+            }
+        }
+
         public bool Initialize()
         /*
         ===========================================================================================
@@ -29,6 +62,13 @@ namespace Orias_Python_API
             //=============
             // Setup Environment
             //=============
+            // Reset Process Class Fields
+            Python_Home = string.Empty; // Reset Python_Home before initialization
+            Python_Lib = string.Empty;  // Reset Python_Lib before initialization
+            Python_Exe = string.Empty;  // Reset Python_Exe before initialization
+            _Error_Message = string.Empty; // Reset Error_Message before initialization
+            _Python_State = Python_States.Uninitialized; // Reset Python_State before initialization
+
             // Set the Python environment variables
             Python_Home = Path.Combine(Base_Dir, "Python");
             Python_Lib = Path.Combine(Python_Home, "Lib");
@@ -43,13 +83,12 @@ namespace Orias_Python_API
             if (File.Exists(Python_Exe))
             {
                 _Python_State = Python_States.Initialized;
-                Error_Message = string.Empty;
                 Results = true;
             }
             else
             {
                 _Python_State = Python_States.Error;
-                Error_Message = $"python.exe not found at: {Python_Exe}";
+                _Error_Message = $"python.exe not found at: {Python_Exe}";
                 Results = false;
             }
 

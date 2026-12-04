@@ -8,72 +8,78 @@ namespace Orias_Python_API
 {
     public partial class Python_API
     {
-        private string Quote_For_Cmd(string s)
+        //=============
+        // Process Class Fields
+        //=============
+        private int _Python_Exit_Code;
+        public int Python_Exit_Code
+        {
+            get { return _Python_Exit_Code; }
+        }
+
+        private string? _Python_Process_Error;
+        public string? Python_Process_Error
+        {
+            get { return _Python_Process_Error; }
+        }
+
+        private string? _Python_Script_Output;
+        public string? Python_Script_Output
+        {
+            get { return _Python_Script_Output; }
+        }
+
+        private string Quote_For_Cmd(string The_Quoted_String)
         /*
         ===========================================================================================
         PURPOSE:
         Quotes a string for command-line usage, ensuring that it is properly escaped.
         -------------------------------------------------------------------------------------------
         INPUT:
-        - s: The string to be quoted for command-line usage.
+        - The_Quoted_String: The string to be quoted for command-line usage.
         -------------------------------------------------------------------------------------------
         OUTPUT:
         - Returns the quoted string suitable for command-line usage.
         ===========================================================================================
         */
         {
-            if (string.IsNullOrEmpty(s))
+            if (string.IsNullOrEmpty(The_Quoted_String))
                 return "\"\"";
 
-            return "\"" + s.Replace("\"", "\\\"") + "\"";
-        } // private string Quote_For_Cmd(string s)
+            return "\"" + The_Quoted_String.Replace("\"", "\\\"") + "\"";
+        } // private string Quote_For_Cmd(string The_Quoted_String)
 
-        public bool Run_Script(string Script_Path, string[]? Script_Args = null)
+        public void Run_Script(string Script_Path, string[]? Script_Args = null)
         /*
         ===========================================================================================
         PURPOSE:
         Runs a Python script using the initialized Python environment.
         -------------------------------------------------------------------------------------------
         INPUT:
-        - scriptPath: The path to the Python script to be executed.
+        - Script_Path: The path to the Python script to be executed.
+        - Script_Args: An optional array of arguments to be passed to the Python script.
         -------------------------------------------------------------------------------------------
         OUTPUT:
         - Returns true if the script was successfully executed; otherwise, returns false.
         -------------------------------------------------------------------------------------------
         NOTES:
-        - The warning IDE0090 is suppressed because the simplified 'new' expression is not
-          supported in .NET Standard.
-        - The warning IDE0079 is suppressed because the suppression is necessary for the
-          'new' expression simplification.
+        - Warnings are suppressed to keep the error list clean; allowing for easier identification
+          of current issues.
+        - The warnings being suppressed are:
+          - IDE0090: suppressed because the simplified 'new' expression is not supported in .NET
+            Standard (C# 8).
+          - IDE0079: suppressed because the suppression is necessary for the 'new' expression
+            simplification.
         ===========================================================================================
         */
         {
             //=============
-            // Variables - Standard
-            //=============
-            bool Results;
-
-            //=============
             // Setup Environment
             //=============
-            Console.WriteLine($"Running Python script: {Script_Path}");
-
-            if (Script_Args == null || Script_Args.Length == 0)
-            {
-                Console.WriteLine("With arguments: none");
-            }
-            else
-            {
-                Console.WriteLine("With arguments:");
-
-                for (int i = 0; i < Script_Args.Length; i++)
-                {
-                    int parameterIndex = i + 1;
-                    Console.WriteLine($"Parameter {parameterIndex}: {Script_Args[i]}");
-                }
-            }
-
-            Console.WriteLine(); // Add a blank line for better readability
+            // Reset Process Class Fields
+            _Python_Exit_Code = -1; // Reset exit code before running the script
+            _Python_Script_Output = string.Empty; // Reset output before running the script
+            _Python_Process_Error = string.Empty; // Reset error before running the script
 
             // Build the command-line arguments: script path followed by any script args
             string quotedScriptPath = Quote_For_Cmd(Script_Path);
@@ -98,35 +104,24 @@ namespace Orias_Python_API
             //=============
             // Body
             //=============
+            // Validate the process start information
             using Process? proc = Process.Start(Process_Start_Info);
             if (proc == null)
             {
-                Console.Error.WriteLine($"Failed to start Python process for script {Script_Path}.");
-                return false;
+                _Python_Process_Error = $"Failed to start Python process for script {Script_Path}.";
+                return;
             }
 
             // Read both streams and wait for exit to avoid deadlocks
-            string output = proc.StandardOutput.ReadToEnd();
-            string error = proc.StandardError.ReadToEnd();
+            _Python_Script_Output = proc.StandardOutput.ReadToEnd();
+            _Python_Process_Error = proc.StandardError.ReadToEnd();
             proc.WaitForExit();
-
-            Console.WriteLine($"Output from script {Script_Path}:");
-            Console.WriteLine(output);
-
-            if (!string.IsNullOrEmpty(error))
-            {
-                Console.WriteLine($"Error from script {Script_Path}:");
-                Console.Error.WriteLine(error);
-            }
-
-            Console.WriteLine($"Python exit code: {proc.ExitCode}");
-
-            Results = true;
 
             //=============
             // Cleanup Environment
             //=============
-            return Results;
-        } // public bool Initialize()
+            // Capture the exit code of the Python process
+            _Python_Exit_Code = proc.ExitCode;
+        } // public void Run_Script(string Script_Path, string[]? Script_Args = null)
     } // internal class Python_API
 } // namespace Orias_Python_API
