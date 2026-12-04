@@ -15,6 +15,14 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<TargetPath>Python\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
 		</None>
+
+		<!-- Copy Python scripts from ./Builds directory to output directory -->
+		<None Include="..\..\Builds\Scripts\Python\**\*">
+			<Link>Scripts\Python\%(RecursiveDir)%(Filename)%(Extension)</Link>
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<TargetPath>Scripts\Python\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+		</None>
+
 	</ItemGroup>
 
 	<ItemGroup>

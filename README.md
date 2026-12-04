@@ -43,7 +43,7 @@ following in the project file:
 ```
 
 If you are using a different version of Python, you will need to update the path in the project
-file to point to the correct version.
+file to point to the correct version/location.
 
 **NOTES**
 1. The Python_API library is built to work with Python 3.13.7, but it will work with other versions

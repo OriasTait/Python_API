@@ -35,8 +35,21 @@ namespace Python_API_NET
             // Validate the Python environment initialization
             if (My_Python.Python_State == "Initialized")
             {
-                Console.WriteLine("Python environment initialized successfully.");
+                //Console.WriteLine("Python environment initialized successfully.");
+
                 // Execute Python Script or perform other operations here
+                // Example: My_Python.ExecuteCode("print('Hello from Python!')");
+
+                // Example: Run a Python script that does not exist
+                My_Python.Run_Script("Scripts\\Python\\Missing_Script.py");
+                Console.WriteLine(); // Add a blank line for better readability
+
+                // Example: Run a Python script
+                My_Python.Run_Script("Scripts\\Python\\hello.py");
+                Console.WriteLine(); // Add a blank line for better readability
+
+                // Example: Run a Python script with arguments
+                My_Python.Run_Script("Scripts\\Python\\hello.py", ["arg1", "arg with spaces"]);
             }
             else
             {
