@@ -10,9 +10,9 @@ namespace Orias_Python_API
         //=============
         // Python Environment Class Fields
         //=============
-        private string Python_Home = string.Empty;
-        private string Python_Lib = string.Empty;
-        private string Python_Exe = string.Empty;
+        private string _Python_Home = string.Empty;
+        private string _Python_Lib = string.Empty;
+        private string _Python_Exe = string.Empty;
 
         // Error Message
         private string _Error_Message = string.Empty;
@@ -63,24 +63,24 @@ namespace Orias_Python_API
             // Setup Environment
             //=============
             // Reset Process Class Fields
-            Python_Home = string.Empty; // Reset Python_Home before initialization
-            Python_Lib = string.Empty;  // Reset Python_Lib before initialization
-            Python_Exe = string.Empty;  // Reset Python_Exe before initialization
+            _Python_Home = string.Empty; // Reset Python_Home before initialization
+            _Python_Lib = string.Empty;  // Reset Python_Lib before initialization
+            _Python_Exe = string.Empty;  // Reset Python_Exe before initialization
             _Error_Message = string.Empty; // Reset Error_Message before initialization
             _Python_State = Python_States.Uninitialized; // Reset Python_State before initialization
 
             // Set the Python environment variables
-            Python_Home = Path.Combine(Base_Dir, "Python");
-            Python_Lib = Path.Combine(Python_Home, "Lib");
-            Environment.SetEnvironmentVariable("PYTHONHOME", Python_Home);
-            Environment.SetEnvironmentVariable("PYTHONPATH", Python_Lib);
-            Python_Exe = Path.Combine(Python_Home, "python.exe");
+            _Python_Home = Path.Combine(Base_Dir, "Python");
+            _Python_Lib = Path.Combine(_Python_Home, "Lib");
+            Environment.SetEnvironmentVariable("PYTHONHOME", _Python_Home);
+            Environment.SetEnvironmentVariable("PYTHONPATH", _Python_Lib);
+            _Python_Exe = Path.Combine(_Python_Home, "python.exe");
 
             //=============
             // Body
             //=============
             // Identify if the Python_Exe exists at the specified location
-            if (File.Exists(Python_Exe))
+            if (File.Exists(_Python_Exe))
             {
                 _Python_State = Python_States.Initialized;
                 Results = true;
@@ -88,7 +88,7 @@ namespace Orias_Python_API
             else
             {
                 _Python_State = Python_States.Error;
-                _Error_Message = $"python.exe not found at: {Python_Exe}";
+                _Error_Message = $"python.exe not found at: {_Python_Exe}";
                 Results = false;
             }
 

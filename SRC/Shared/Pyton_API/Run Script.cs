@@ -91,7 +91,7 @@ namespace Orias_Python_API
 #pragma warning disable IDE0090 // 'new' expression can be simplified
             ProcessStartInfo Process_Start_Info = new ProcessStartInfo
             {
-                FileName = Python_Exe,
+                FileName = _Python_Exe,
                 Arguments = arguments,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
