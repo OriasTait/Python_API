@@ -55,12 +55,15 @@ namespace Orias_Python_API
         PURPOSE:
         Runs a Python script using the initialized Python environment.
         -------------------------------------------------------------------------------------------
-        INPUT:
+        PARAMETERS:
         - Script_Path: The path to the Python script to be executed.
         - Script_Args: An optional array of arguments to be passed to the Python script.
         -------------------------------------------------------------------------------------------
         OUTPUT:
-        - Returns true if the script was successfully executed; otherwise, returns false.
+        - The method does not return a value, but it sets the following properties:
+          - Python_Exit_Code: The exit code of the Python process.
+          - Python_Process_Error: Any error messages produced by the Python process.
+          - Python_Script_Output: The standard output produced by the Python script.
         -------------------------------------------------------------------------------------------
         NOTES:
         - Warnings are suppressed to keep the error list clean; allowing for easier identification

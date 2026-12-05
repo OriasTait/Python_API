@@ -12,8 +12,6 @@ namespace Python_API_NET
         ---------------------------------------------------------------------------------------
         NOTES:
         - This program is a .NET test of the Orias_Python_API library.
-        ---------------------------------------------------------------------------------------
-        OUTPUT:
         =======================================================================================
         */
         {
@@ -38,7 +36,23 @@ namespace Python_API_NET
                 //=============
                 // Execute Python Script
                 //=============
-                // Example: My_Python.ExecuteCode("print('Hello from Python!')");
+                // Example: Run pure Python code
+                string My_Python_Code = @"
+import sys
+print(sys.version)
+print('Hello from Python Code!')
+";
+                My_Python.Run_Code(My_Python_Code);
+                if (My_Python.Python_Exit_Code == 0)
+                {
+                    Console.WriteLine($"Python script output:\n{My_Python.Python_Script_Output}");
+                }
+                else
+                {
+                    Console.WriteLine($"Error running script:\n{My_Python.Python_Process_Error}");
+                }
+                Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
+                Console.WriteLine(); // Add a blank line for better readability
 
                 // Example: Run a Python script that does not exist
                 My_Python.Run_Script("Scripts\\Python\\Missing_Script.py");

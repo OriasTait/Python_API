@@ -79,6 +79,8 @@ initialization process, which can be one of the following:
 
 ## Example
 ```csharp
+using Orias_Python_API;
+
 Python_API My_Python = new();
 My_Python.Initialize();
 
@@ -91,4 +93,57 @@ else
     Console.WriteLine($"Python State: {My_Python.Python_State}");
     Console.WriteLine($"Python Error Message: {My_Python.Error_Message}");
 }
+```
+
+## Run_Code
+This method executes Python code passed as a string to the Python interpreter for execution.
+
+## Example
+```csharp
+using Orias_Python_API;
+
+Python_API My_Python = new();
+My_Python.Initialize();
+
+string My_Python_Code = @"
+import sys
+print(sys.version)
+print('Hello from Python Code!')
+";
+
+My_Python.Run_Code(My_Python_Code);
+if (My_Python.Python_Exit_Code == 0)
+{
+    Console.WriteLine($"Python script output:\n{My_Python.Python_Script_Output}");
+}
+else
+{
+    Console.WriteLine($"Error running script:\n{My_Python.Python_Process_Error}");
+}
+Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
+Console.WriteLine(); // Add a blank line for better readability
+```
+
+## Run_Script
+This method executes a Python script located in the `Scripts/Python` directory of the application.
+It takes the name of the script file as an argument and returns the output of the script
+execution.
+
+## Example
+```csharp
+using Orias_Python_API;
+
+Python_API My_Python = new();
+My_Python.Initialize();
+
+My_Python.Run_Script("Scripts\\Python\\Python_Script.py");
+if (My_Python.Python_Exit_Code == 0)
+{
+    Console.WriteLine($"Python script output:\n{My_Python.Python_Script_Output}");
+}
+else
+{
+    Console.WriteLine($"Error running script:\n{My_Python.Python_Process_Error}");
+}
+Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}");
 ```
