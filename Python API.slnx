@@ -3,6 +3,9 @@
   <Folder Name="/Docs/Development/">
     <File Path="Docs/Development/2 Do.md" />
   </Folder>
+  <Folder Name="/Docs/Reference/">
+    <File Path="Docs/Reference/How to obtain Python.md" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="README.md" />
   </Folder>

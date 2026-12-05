@@ -10,7 +10,7 @@
 
 	<ItemGroup>
 		<!-- Copy Python executable from ./Builds directory to output directory -->
-		<None Include="..\..\Builds\Python\3.13.7\**\*">
+		<None Include="..\..\Builds\Python\3.15.2\**\*">
 			<Link>Python\%(RecursiveDir)%(Filename)%(Extension)</Link>
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<TargetPath>Python\%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
