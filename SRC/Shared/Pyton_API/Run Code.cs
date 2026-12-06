@@ -1,0 +1,83 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+
+namespace Orias_Python_API
+{
+    public partial class Python_API
+    {
+        public void Run_Code(string Python_Code)
+        /*
+        ===========================================================================================
+        PURPOSE:
+        Runs the provided Python code using the initialized Python environment.
+        -------------------------------------------------------------------------------------------
+        PARAMETERS:
+        - Python_Code: The Python code to be executed.
+        -------------------------------------------------------------------------------------------
+        OUTPUT:
+        - The method does not return a value, but it sets the following properties:
+          - Python_Exit_Code: The exit code of the Python process.
+          - Python_Process_Error: Any error messages produced by the Python process.
+          - Python_Script_Output: The standard output produced by the Python code.
+        -------------------------------------------------------------------------------------------
+        NOTES:
+        - Warnings are suppressed to keep the error list clean; allowing for easier identification
+          of current issues.
+        - The warnings being suppressed are:
+          - IDE0090: suppressed because the simplified 'new' expression is not supported in .NET
+            Standard (C# 8).
+          - IDE0079: suppressed because the suppression is necessary for the 'new' expression
+            simplification.
+        ===========================================================================================
+        */
+        {
+            //=============
+            // Setup Environment
+            //=============
+            // Reset Process Class Fields
+            _Python_Exit_Code = -1; // Reset exit code before running the script
+            _Python_Script_Output = string.Empty; // Reset output before running the script
+            _Python_Process_Error = string.Empty; // Reset error before running the script
+
+            // Define the process start information
+#pragma warning disable IDE0079 // Remove unnecessary suppression
+#pragma warning disable IDE0090 // 'new' expression can be simplified
+            ProcessStartInfo Process_Start_Info = new ProcessStartInfo
+            {
+                FileName = _Python_Exe,
+                Arguments = $"-c \"{Python_Code}\"",
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true
+            };
+#pragma warning restore IDE0090 // 'new' expression can be simplified
+#pragma warning restore IDE0079 // Remove unnecessary suppression
+
+            //=============
+            // Body
+            //=============
+            // Validate the process start information
+            using Process? proc = Process.Start(Process_Start_Info);
+            if (proc == null)
+            {
+                _Python_Process_Error = $"Failed to start Python process for script {Python_Code}.";
+                return;
+            }
+
+            // Read both streams and wait for exit to avoid deadlocks
+            _Python_Script_Output = proc.StandardOutput.ReadToEnd();
+            _Python_Process_Error = proc.StandardError.ReadToEnd();
+            proc.WaitForExit();
+
+            //=============
+            // Cleanup Environment
+            //=============
+            // Capture the exit code of the Python process
+            _Python_Exit_Code = proc.ExitCode;
+        } // public void Run_Code(string Python_Code)
+    } // internal class Python_API
+} // namespace Orias_Python_API
