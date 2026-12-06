@@ -4,6 +4,7 @@
     <TargetFramework>netstandard2.1</TargetFramework>
     <Nullable>enable</Nullable>
     <AssemblyName>Python_API</AssemblyName>
+    <Version>1.1.0</Version>
   </PropertyGroup>
 
   <Import Project="..\Shared\Pyton_API\Pyton_API.projitems" Label="Shared" />

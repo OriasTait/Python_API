@@ -1,0 +1,15 @@
+# Version 1.1.0
+## Optimizations
+- Improved the handling of standard output and error streams to avoid potential deadlocks when executing Python code
+- Enhanced the `Run_Script` method to support asynchronous execution, allowing for better performance and responsiveness in .NET applications
+
+## Feature Enhancements
+- Added Change Log documentation to track changes, bug fixes, and new features.
+
+## Bug Fixes
+- Fixed an issue where the `Run_Code` method could hang if the Python script produced a large amount of output, by ensuring that both standard output and error streams are read concurrently
+- Resolved a problem with the `Run_Script` method where it could block the calling thread, by implementing asynchronous reading of output and error streams
+- Updated the test projects to reflect code vs script execution.
+
+# Version 1.0.0
+Initial release.

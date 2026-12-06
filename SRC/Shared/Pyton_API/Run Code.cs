@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace Orias_Python_API
 {
@@ -68,10 +69,15 @@ namespace Orias_Python_API
                 return;
             }
 
-            // Read both streams and wait for exit to avoid deadlocks
-            _Python_Script_Output = proc.StandardOutput.ReadToEnd();
-            _Python_Process_Error = proc.StandardError.ReadToEnd();
-            proc.WaitForExit();
+            // Read both streams concurrently and wait for process completion
+            Task<string> outputTask = proc.StandardOutput.ReadToEndAsync();
+            Task<string> errorTask = proc.StandardError.ReadToEndAsync();
+            Task waitForExitTask = Task.Run(() => proc.WaitForExit());
+
+            Task.WhenAll(outputTask, errorTask, waitForExitTask).GetAwaiter().GetResult();
+
+            _Python_Script_Output = outputTask.GetAwaiter().GetResult();
+            _Python_Process_Error = errorTask.GetAwaiter().GetResult();
 
             //=============
             // Cleanup Environment

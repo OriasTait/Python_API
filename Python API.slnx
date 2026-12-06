@@ -7,6 +7,7 @@
     <File Path="Docs/Reference/How to obtain Python.md" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path="Docs/Development/Change Log.md" />
     <File Path="README.md" />
   </Folder>
   <Folder Name="/SRC/" />
