@@ -80,6 +80,8 @@ namespace Orias_Python_API
                 Task<string> errorTask = proc.StandardError.ReadToEndAsync();
                 Task waitForExitTask = Task.Run(() => proc.WaitForExit());
 
+                Task.WhenAll(outputTask, errorTask, waitForExitTask).GetAwaiter().GetResult();
+
                 _Python_Script_Output = outputTask.GetAwaiter().GetResult();
                 _Error_Message = errorTask.GetAwaiter().GetResult();
                 _Python_Exit_Code = proc.ExitCode;
