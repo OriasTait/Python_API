@@ -121,6 +121,32 @@ sys.exit(5)
                 Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
                 Console.WriteLine(); // Add a blank line for better readability
 
+                // Example: Run a Python script with Syntax Errors
+                My_Python.Run_Script("Scripts\\Python\\Python Syntax Error.py");
+                if (My_Python.Python_Exit_Code == 0)
+                {
+                    Console.WriteLine($"Python script output:\n{My_Python.Python_Script_Output}");
+                }
+                else
+                {
+                    Console.WriteLine($"Error running script:\n{My_Python.Error_Message}");
+                }
+                Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
+                Console.WriteLine(); // Add a blank line for better readability
+
+                // Example: Run a Python script that exits with a non-zero exit code
+                My_Python.Run_Script("Scripts\\Python\\Exit Non Zero Code.py");
+                if (My_Python.Python_Exit_Code == 0)
+                {
+                    Console.WriteLine($"Python script output:\n{My_Python.Python_Script_Output}");
+                }
+                else
+                {
+                    Console.WriteLine($"Error running script:\n{My_Python.Error_Message}");
+                }
+                Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
+                Console.WriteLine(); // Add a blank line for better readability
+
                 // Example: Run a Python script with arguments
                 My_Python.Run_Script("Scripts\\Python\\hello.py", ["arg1", "arg with spaces"]);
                 if (My_Python.Python_Exit_Code == 0)

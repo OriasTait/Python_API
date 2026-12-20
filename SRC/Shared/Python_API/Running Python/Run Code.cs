@@ -102,15 +102,16 @@ namespace Orias_Python_API
                     _Process_State = Process_States.Initialized;
                 }
             }
+
+            //=============
+            // Cleanup Environment
+            //=============
+            // Catch any exceptions that occur during the process execution and update the error message and process state accordingly
             catch (Exception ex)
             {
                 _Error_Message = ex.Message;
                 _Process_State = Process_States.Process_Error;
             }
-
-            //=============
-            // Cleanup Environment
-            //=============
         } // public void Run_Code(string Python_Code)
     } // internal class Python_API
 } // namespace Orias_Python_API

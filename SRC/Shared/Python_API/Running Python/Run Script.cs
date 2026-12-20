@@ -88,29 +88,55 @@ namespace Orias_Python_API
             //=============
             // Body
             //=============
-            // Validate the process start information
-            using Process? proc = Process.Start(Process_Start_Info);
-            if (proc == null)
+            try
             {
-                _Error_Message = $"Failed to start Python process for script {Script_Path}.";
-                return;
+                // Start the Python process
+                using Process? proc = Process.Start(Process_Start_Info);
+
+                if (proc == null)
+                {
+                    _Error_Message = $"Failed to start Python process for script {Script_Path}.";
+                    _Process_State = Process_States.Process_Error;
+                    return;
+                }
+
+                // Read both streams concurrently and wait for process completion
+                Task<string> outputTask = proc.StandardOutput.ReadToEndAsync();
+                Task<string> errorTask = proc.StandardError.ReadToEndAsync();
+                Task waitForExitTask = Task.Run(() => proc.WaitForExit());
+
+                Task.WhenAll(outputTask, errorTask, waitForExitTask).GetAwaiter().GetResult();
+
+                // Capture the process results
+                _Python_Script_Output = outputTask.GetAwaiter().GetResult();
+                _Error_Message = errorTask.GetAwaiter().GetResult();
+                _Python_Exit_Code = proc.ExitCode;
+
+                // Classify the execution result
+                if (_Python_Exit_Code != 0)
+                {
+                    _Process_State = Process_States.Python_Error;
+
+                    if (string.IsNullOrWhiteSpace(_Error_Message))
+                    {
+                        _Error_Message = $"Python execution failed with exit code {_Python_Exit_Code}.";
+                    }
+                }
+                else
+                {
+                    _Process_State = Process_States.Initialized;
+                }
             }
-
-            // Read both streams concurrently and wait for process completion
-            Task<string> outputTask = proc.StandardOutput.ReadToEndAsync();
-            Task<string> errorTask = proc.StandardError.ReadToEndAsync();
-            Task waitForExitTask = Task.Run(() => proc.WaitForExit());
-
-            Task.WhenAll(outputTask, errorTask, waitForExitTask).GetAwaiter().GetResult();
-
-            _Python_Script_Output = outputTask.GetAwaiter().GetResult();
-            _Error_Message = errorTask.GetAwaiter().GetResult();
 
             //=============
             // Cleanup Environment
             //=============
             // Capture the exit code of the Python process
-            _Python_Exit_Code = proc.ExitCode;
+            catch (Exception ex)
+            {
+                _Error_Message = ex.Message;
+                _Process_State = Process_States.Process_Error;
+            }
         } // public void Run_Script(string Script_Path, string[]? Script_Args = null)
     } // internal class Python_API
 } // namespace Orias_Python_API
