@@ -52,7 +52,7 @@ namespace Orias_Python_API
             ProcessStartInfo Process_Start_Info = new ProcessStartInfo
             {
                 FileName = _Python_Exe,
-                Arguments = $"-c \"{Python_Code}\"",
+                Arguments = $"-c {Python_Code}",
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,
