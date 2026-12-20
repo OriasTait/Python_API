@@ -66,7 +66,7 @@ This is done by including the following in the project file:
 ```
 
 **NOTES**
-1. The Python_API library is built to work with Python 3.13.7, but it will work with other versions
+1. The Python_API library is built to work with Python 3.15.2, but it will work with other versions
    of Python.
 
 ## ./Tests/Python_API NET
