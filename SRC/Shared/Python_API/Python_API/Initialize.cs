@@ -57,33 +57,43 @@ namespace Orias_Python_API
             //=============
             // Variables - Standard
             //=============
-            bool Results;
+            bool Results = true;  // Assume success unless an error occurs
             string Base_Dir = AppDomain.CurrentDomain.BaseDirectory;
 
             //=============
             // Setup Environment
             //=============
-            // Set the Python environment variables
-            _Python_Home = Path.Combine(Base_Dir, "Python");
-            _Python_Lib = Path.Combine(_Python_Home, "Lib");
-            Environment.SetEnvironmentVariable("PYTHONHOME", _Python_Home);
-            Environment.SetEnvironmentVariable("PYTHONPATH", _Python_Lib);
-            _Python_Exe = Path.Combine(_Python_Home, "python.exe");
-
-            //=============
-            // Body
-            //=============
-            // Identify if the Python_Exe exists at the specified location
-            if (File.Exists(_Python_Exe))
+            // Verify that the Python_API has not already been initialized
+            if (_Process_State != Process_States.Uninitialized)
             {
-                _Process_State = Process_States.Initialized;
-                Results = true;
-            }
-            else
-            {
-                _Process_State = Process_States.Python_Error;
-                _Error_Message = $"python.exe not found at: {_Python_Exe}";
                 Results = false;
+            }
+
+            // Continue with initialization only if the previous checks passed
+            if (Results == true)
+            {
+                // Set the Python environment variables
+                _Python_Home = Path.Combine(Base_Dir, "Python");
+                _Python_Lib = Path.Combine(_Python_Home, "Lib");
+                Environment.SetEnvironmentVariable("PYTHONHOME", _Python_Home);
+                Environment.SetEnvironmentVariable("PYTHONPATH", _Python_Lib);
+                _Python_Exe = Path.Combine(_Python_Home, "python.exe");
+
+                //=============
+                // Body
+                //=============
+                // Identify if the Python_Exe exists at the specified location
+                if (File.Exists(_Python_Exe))
+                {
+                    _Process_State = Process_States.Initialized;
+                    Results = true;
+                }
+                else
+                {
+                    _Process_State = Process_States.Python_Error;
+                    _Error_Message = $"python.exe not found at: {_Python_Exe}";
+                    Results = false;
+                }
             }
 
             //=============

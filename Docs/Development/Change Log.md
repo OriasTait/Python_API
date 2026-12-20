@@ -14,6 +14,7 @@
 - Consolidated error messages to use the same field for consistency and clarity, improving the debugging experience for developers using the API.
 - Created a more generic process state property.
 - Updated the error capturing to identify the source of the error.
+- Updated Initialize method to check if the Python_API has already been initialized, preventing redundant initialization and potential conflicts.
 
 # Version 1.0.0
 Initial release.
