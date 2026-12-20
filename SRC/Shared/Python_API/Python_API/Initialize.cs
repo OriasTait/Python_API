@@ -63,13 +63,6 @@ namespace Orias_Python_API
             //=============
             // Setup Environment
             //=============
-            // Reset Process Class Fields
-            _Python_Home = string.Empty; // Reset Python_Home before initialization
-            _Python_Lib = string.Empty;  // Reset Python_Lib before initialization
-            _Python_Exe = string.Empty;  // Reset Python_Exe before initialization
-            _Error_Message = string.Empty; // Reset Error_Message before initialization
-            _Process_State = Process_States.Uninitialized; // Reset Process_State before initialization
-
             // Set the Python environment variables
             _Python_Home = Path.Combine(Base_Dir, "Python");
             _Python_Lib = Path.Combine(_Python_Home, "Lib");

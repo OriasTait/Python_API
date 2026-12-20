@@ -16,9 +16,15 @@
         ===========================================================================================
         */
         {
+            //=============
+            // Body
+            //=============
             if (string.IsNullOrEmpty(The_Quoted_String))
                 return "\"\"";
 
+            //=============
+            // Cleanup Environment
+            //=============
             return "\"" + The_Quoted_String.Replace("\"", "\\\"") + "\"";
         } // private string Quote_For_Cmd(string The_Quoted_String)
     } // public partial class Python_API

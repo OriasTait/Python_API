@@ -9,10 +9,11 @@
     <Import_RootNamespace>Pyton_API</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="$(MSBuildThisFileDirectory)Quote_For_Cmd.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Python_API\Python_API.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Python_API\Quote_For_Cmd.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Running Python\Run Code.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Running Python\Run Script.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Initialize.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Python_API\Initialize.cs" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="$(MSBuildThisFileDirectory)Running Python\" />
