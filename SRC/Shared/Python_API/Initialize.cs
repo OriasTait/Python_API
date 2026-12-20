@@ -25,10 +25,10 @@ namespace Orias_Python_API
         // Python State
         private enum Process_States
         {
-            Uninitialized,
-            Initialized,
-            Process_Error,
-            Python_Error
+            Uninitialized,  // Python_API has not successfully initialized
+            Initialized,    // Python runtime configuration is valid, or the last operation completed successfully
+            Process_Error,  // Python executed but reported an execution failure
+            Python_Error    // The library encountered an error initializing, starting, or managing the process
         }
 
         private Process_States _Process_State;
