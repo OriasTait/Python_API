@@ -84,7 +84,6 @@ namespace Orias_Python_API
 
                 _Python_Script_Output = outputTask.GetAwaiter().GetResult();
                 _Error_Message = errorTask.GetAwaiter().GetResult();
-                _Python_Exit_Code = proc.ExitCode;
 
                 // Capture the exit code of the Python process
                 _Python_Exit_Code = proc.ExitCode;
