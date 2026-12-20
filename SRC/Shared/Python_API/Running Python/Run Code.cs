@@ -44,7 +44,7 @@ namespace Orias_Python_API
             _Python_Process_Error = string.Empty; // Reset error before running the script
 
             // Update the Python_Code to ensure it is properly formatted for command line execution
-            Python_Code = Python_Code.Replace("\"", "\\\""); // Escape double quotes for command line execution
+            Python_Code = Quote_For_Cmd(Python_Code); // Quote the entire Python code for command line execution
 
             // Define the process start information
 #pragma warning disable IDE0079 // Remove unnecessary suppression

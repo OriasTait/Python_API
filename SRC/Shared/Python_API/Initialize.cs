@@ -15,12 +15,12 @@ namespace Orias_Python_API
         private string _Python_Exe = string.Empty;
 
         // Error Message
-        private string _Error_Message = string.Empty;
-        public string Error_Message
-        {
-            get { return _Error_Message; }
-            //set { _Error_Message = value; }
-        }
+        //private string _Error_Message = string.Empty;
+        //public string Error_Message
+        //{
+        //    get { return _Error_Message; }
+        //    //set { _Error_Message = value; }
+        //}
 
         // Python State
         private enum Python_States
@@ -66,7 +66,7 @@ namespace Orias_Python_API
             _Python_Home = string.Empty; // Reset Python_Home before initialization
             _Python_Lib = string.Empty;  // Reset Python_Lib before initialization
             _Python_Exe = string.Empty;  // Reset Python_Exe before initialization
-            _Error_Message = string.Empty; // Reset Error_Message before initialization
+            _Python_Process_Error = string.Empty; // Reset Python_Process_Error before initialization
             _Python_State = Python_States.Uninitialized; // Reset Python_State before initialization
 
             // Set the Python environment variables
@@ -88,7 +88,7 @@ namespace Orias_Python_API
             else
             {
                 _Python_State = Python_States.Error;
-                _Error_Message = $"python.exe not found at: {_Python_Exe}";
+                _Python_Process_Error = $"python.exe not found at: {_Python_Exe}";
                 Results = false;
             }
 

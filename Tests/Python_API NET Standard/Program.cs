@@ -98,7 +98,7 @@ print('Hello from Python Code!')
             else
             {
                 Console.WriteLine($"Python State: {My_Python.Python_State}");
-                Console.WriteLine($"Python Error Message: {My_Python.Error_Message}");
+                Console.WriteLine($"Python Error Message: {My_Python.Python_Process_Error}");
             }
 
             //=============
