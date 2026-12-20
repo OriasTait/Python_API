@@ -10,6 +10,7 @@
 - Fixed an issue where the `Run_Code` method could hang if the Python script produced a large amount of output, by ensuring that both standard output and error streams are read concurrently
 - Resolved a problem with the `Run_Script` method where it could block the calling thread, by implementing asynchronous reading of output and error streams
 - Updated the test projects to reflect code vs script execution.
+- Addressed the Run_Code method to ensure that Python code passed as a string is properly formatted for command line execution, preventing errors related to unescaped characters.
 
 # Version 1.0.0
 Initial release.

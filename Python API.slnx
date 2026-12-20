@@ -18,6 +18,9 @@
     <Project Path="SRC/Python_API_NET_Standard/Python_API_NET_Standard.csproj" Id="6ae1d0c2-5d9b-402d-8dc8-958c28fe5188" />
   </Folder>
   <Folder Name="/SRC/Shared/">
+    <File Path="SRC/Shared/Python_API/Initialize.cs" />
+    <File Path="SRC/Shared/Python_API/Run Code.cs" />
+    <File Path="SRC/Shared/Python_API/Run Script.cs" />
     <Project Path="SRC/Shared/Python_API/Python_API.shproj" Id="c6eb148b-e3df-40cc-9ad0-9404d8e5080e" />
   </Folder>
   <Folder Name="/Tests/" />
