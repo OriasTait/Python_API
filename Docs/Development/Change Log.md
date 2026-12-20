@@ -12,6 +12,7 @@
 - Updated the test projects to reflect code vs script execution.
 - Addressed the Run_Code method to ensure that Python code passed as a string is properly formatted for command line execution, preventing errors related to unescaped characters.
 - Consolidated error messages to use the same field for consistency and clarity, improving the debugging experience for developers using the API.
+- Created a more generic process state property.
 
 # Version 1.0.0
 Initial release.

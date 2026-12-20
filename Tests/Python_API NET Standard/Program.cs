@@ -33,7 +33,7 @@ namespace Python_API_NET_Standard
             My_Python.Initialize();
 
             // Validate the Python environment initialization
-            if (My_Python.Python_State == "Initialized")
+            if (My_Python.Process_State == "Initialized")
             {
                 //=============
                 // Execute Python Script
@@ -51,7 +51,7 @@ print('Hello from Python Code!')
                 }
                 else
                 {
-                    Console.WriteLine($"Error running code:\n{My_Python.Python_Process_Error}");
+                    Console.WriteLine($"Error running code:\n{My_Python.Error_Message}");
                 }
                 Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
                 Console.WriteLine(); // Add a blank line for better readability
@@ -64,7 +64,7 @@ print('Hello from Python Code!')
                 }
                 else
                 {
-                    Console.WriteLine($"Error running script:\n{My_Python.Python_Process_Error}");
+                    Console.WriteLine($"Error running script:\n{My_Python.Error_Message}");
                 }
                 Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
                 Console.WriteLine(); // Add a blank line for better readability
@@ -77,7 +77,7 @@ print('Hello from Python Code!')
                 }
                 else
                 {
-                    Console.WriteLine($"Error running script:\n{My_Python.Python_Process_Error}");
+                    Console.WriteLine($"Error running script:\n{My_Python.Error_Message}");
                 }
                 Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
                 Console.WriteLine(); // Add a blank line for better readability
@@ -90,15 +90,15 @@ print('Hello from Python Code!')
                 }
                 else
                 {
-                    Console.WriteLine($"Error running script:\n{My_Python.Python_Process_Error}");
+                    Console.WriteLine($"Error running script:\n{My_Python.Error_Message}");
                 }
                 Console.WriteLine($"Python exit code: {My_Python.Python_Exit_Code}"); // Display the exit code of the last executed Python script
                 Console.WriteLine(); // Add a blank line for better readability
             }
             else
             {
-                Console.WriteLine($"Python State: {My_Python.Python_State}");
-                Console.WriteLine($"Python Error Message: {My_Python.Python_Process_Error}");
+                Console.WriteLine($"Python State: {My_Python.Process_State}");
+                Console.WriteLine($"Python Error Message: {My_Python.Error_Message}");
             }
 
             //=============

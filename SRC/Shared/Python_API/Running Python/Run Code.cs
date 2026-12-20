@@ -41,7 +41,7 @@ namespace Orias_Python_API
             // Reset Process Class Fields
             _Python_Exit_Code = -1; // Reset exit code before running the script
             _Python_Script_Output = string.Empty; // Reset output before running the script
-            _Python_Process_Error = string.Empty; // Reset error before running the script
+            _Error_Message = string.Empty; // Reset error before running the script
 
             // Update the Python_Code to ensure it is properly formatted for command line execution
             Python_Code = Quote_For_Cmd(Python_Code); // Quote the entire Python code for command line execution
@@ -68,7 +68,7 @@ namespace Orias_Python_API
             using Process? proc = Process.Start(Process_Start_Info);
             if (proc == null)
             {
-                _Python_Process_Error = $"Failed to start Python process for script {Python_Code}.";
+                _Error_Message = $"Failed to start Python process for script {Python_Code}.";
                 return;
             }
 
@@ -80,7 +80,7 @@ namespace Orias_Python_API
             Task.WhenAll(outputTask, errorTask, waitForExitTask).GetAwaiter().GetResult();
 
             _Python_Script_Output = outputTask.GetAwaiter().GetResult();
-            _Python_Process_Error = errorTask.GetAwaiter().GetResult();
+            _Error_Message = errorTask.GetAwaiter().GetResult();
 
             //=============
             // Cleanup Environment
