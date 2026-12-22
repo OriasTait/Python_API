@@ -44,13 +44,22 @@ namespace Orias_Python_API
             // Setup Environment
             //=============
             // Validate that the Python_API has been initialized before attempting to run code
-            if (_Process_State != Process_States.Initialized)
+            if (_Process_State == Process_States.Uninitialized)
             {
                 _Error_Message = "Python_API is not initialized. Please call Initialize() before running code.";
-                _Process_State = Process_States.Process_Error;
-
-                Is_Good = false; // Set Is_Good to false to indicate an error
+                Is_Good = false;
             }
+            else if (_Process_State != Process_States.Initialized)
+            {
+                Is_Good = false;
+            }
+            //if (_Process_State != Process_States.Initialized)
+            //{
+            //    _Error_Message = "Python_API is not initialized. Please call Initialize() before running code.";
+            //    _Process_State = Process_States.Process_Error;
+
+            //    Is_Good = false; // Set Is_Good to false to indicate an error
+            //}
 
             // Continue with running the code only if the initialization check passed
             if (Is_Good)

@@ -41,6 +41,21 @@ namespace Orias_Python_API
             }
         }
 
+        public bool Initialize(bool Reset)
+        {
+            if (Reset == true)
+            {
+                // Reset Process Class Fields
+                _Python_Home = string.Empty;
+                _Python_Lib = string.Empty;
+                _Python_Exe = string.Empty;
+                _Error_Message = string.Empty;
+                _Process_State = Process_States.Uninitialized;
+            }
+
+            return Initialize();
+        }
+
         public bool Initialize()
         /*
         ===========================================================================================
