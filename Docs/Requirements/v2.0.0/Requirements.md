@@ -70,10 +70,42 @@ During initialization, the library shall:
 
 For each execution request:
 - The consuming application shall identify the configured runtime to use when multiple runtimes are available.
-- When only one runtime is configured, identifying the runtime shall be optional.
+- When only one runtime is configured, omitting the identifier is permitted. It does not mean an explicitly supplied but invalid
+  identifier can be ignored.
 
 Rationale: Keep runtime versioning and distribution decisions under the control of the consuming solution, allowing the library to
 support different Python versions without requiring changes to its implementation.
+
+# REQ-2.0.0-006 — Runtime Selection Validation
+The library shall validate the runtime identifier supplied with each execution request.
+- If the identifier matches a configured runtime, execution may proceed using that runtime.
+- If the identifier does not match a configured runtime, the request shall be rejected.
+- If the identifier is omitted when multiple runtimes are configured, the request shall be rejected.
+- The library shall not silently substitute another runtime.
+- Rejected requests shall not launch Python or execute the submitted code.
+
+Rationale: Ensure that Python code executes only with the runtime explicitly requested by the consuming application.
+
+# REQ-2.0.0-007 — Individual Runtime State Management
+The library shall maintain an independent initialization and execution state for each configured Python runtime.
+- Each runtime shall initially be validated during library initialization.
+- A runtime that passes validation shall be marked as successfully initialized.
+- Before executing code or a script, the library shall verify that the selected runtime remains available and usable.
+- If the selected runtime is no longer usable, its state shall change to an unsuccessful state.
+- The library shall reject execution requests targeting that runtime while it is in an unsuccessful state.
+- A runtime failure shall not automatically change the state of other configured runtimes or the overall library instance.
+
+Rationale: Ensure that the library does not attempt execution using a runtime that is no longer available, while preserving the
+availability of other configured runtimes.
+
+# REQ-2.0.0-008 — Execution Resource Ownership and Cleanup
+The library shall manage and release resources it creates or owns during Python execution.
+
+The library shall not be responsible for identifying, managing, or cleaning up external resources created by the executed Python
+code or script.
+
+Rationale: Establish clear resource ownership between the library and consuming application, preventing the library from assuming
+responsibility for resources outside its control.
 
 # There are additional concerns we need to examine, including:
 - Shared Environment Configuration: Initialization and management of PYTHONHOME and PYTHONPATH when multiple executions are active.
