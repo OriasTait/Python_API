@@ -237,6 +237,15 @@ Only one runtime configuration shall be initialized and maintained by the librar
 Rationale: Preserve active executions while preventing multiple runtime configurations from accumulating in memory. Allow consuming
 applications to replace their runtime configuration without requiring incremental configuration changes.
 
+# REQ-2.0.0-015 — Public Execution Interface
+
+The library shall expose separate public methods for executing inline Python code and Python script files.
+
+- Run_Code() shall accept and execute Python code supplied by the consuming application.
+- Run_Script() shall accept and execute a Python script identified by its file path.
+- Run_Script() shall support optional arguments passed to the Python script.
+- Both methods shall use the same underlying execution infrastructure and execution management.
+
 # Requirements and decisions still to capture
 1. Public execution API
 The following decisions were established but are not explicitly documented in the requirements:
