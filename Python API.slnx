@@ -8,6 +8,7 @@
   </Folder>
   <Folder Name="/Docs/Requirements/" />
   <Folder Name="/Docs/Requirements/v2.0.0/">
+    <File Path="Docs/Requirements/v2.0.0/Process Flows.md" />
     <File Path="Docs/Requirements/v2.0.0/Requirements.md" />
   </Folder>
   <Folder Name="/Solution Items/">
