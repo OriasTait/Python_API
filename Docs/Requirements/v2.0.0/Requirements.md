@@ -214,16 +214,7 @@ Only one runtime configuration shall be initialized and maintained by the librar
 Rationale: Preserve active executions while preventing multiple runtime configurations from accumulating in memory. Allow consuming
 applications to replace their runtime configuration without requiring incremental configuration changes.
 
-# Remaining areas to examine
-1. Execution input
-- Confirm that inline code and script execution remain separate public methods.
-- Confirm existing script argument support is retained.
-1. Process execution failures
-- Distinguish Python errors from failures in the .NET process-management operations.
-- Ensure each failure is returned with the corresponding execution results.
-
 # Outstanding documentation work
-1. Explicitly document separate Run_Code() and Run_Script() methods and retained script argument support.
 1. Document that each execution has its own Python runtime environment variables.
 1. Clarify in REQ-007 and REQ-010 that a process-management error makes the associated runtime unsuccessful, whereas a Python
    code/script error does not invalidate the runtime.
