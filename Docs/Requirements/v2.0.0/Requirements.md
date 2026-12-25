@@ -237,3 +237,63 @@ Only one runtime configuration shall be initialized and maintained by the librar
 Rationale: Preserve active executions while preventing multiple runtime configurations from accumulating in memory. Allow consuming
 applications to replace their runtime configuration without requiring incremental configuration changes.
 
+# Requirements and decisions still to capture
+1. Public execution API
+The following decisions were established but are not explicitly documented in the requirements:
+- Keep separate public methods: Run_Code() for inline Python code and Run_Script() for executing a script file.
+- Run_Script() supports optional script arguments.
+- The two methods use the same underlying execution infrastructure.
+This belongs in a requirement defining the library's execution interface.
+
+1. Execution-specific environment configuration
+REQ-003 establishes environment-variable isolation, but it does not fully specify the configuration contract.
+
+We established that:
+- The consuming application supplies the environment-variable configuration for each execution.
+- Variables such as PYTHONHOME and PYTHONPATH are applied to the associated Python process.
+- The configuration must not modify the environment of the library or other executions.
+The requirement should explicitly cover who supplies the configuration and how it is associated with an execution request.
+3. Centralized process management
+This was one of the architectural discoveries behind the v2.0.0 redesign.
+
+The current requirements address individual execution contexts, process information, and resource cleanup. However, they do not
+explicitly establish the responsibility for centrally managing and tracking the Python processes created by concurrent executions.
+
+I believe this still needs a requirement, particularly because process management interacts with execution isolation, concurrency,
+and reinitialization.
+
+1. Execution lifecycle ownership
+We established that:
+- The consuming application manages its asynchronous tasks.
+- Python_API executes synchronously within each call.
+- The consuming application owns cancellation and decisions to stop its tasks.
+- Python_API does not provide a separate execution-cancellation or termination mechanism.
+This ownership boundary should be documented so future development does not inadvertently expand the library's responsibilities.
+
+1. Execution requests during reinitialization
+One behavior remains unresolved:
+When reinitialization has been requested but is waiting for active executions to finish, what happens if the consuming application
+submits another execution request?
+
+We have established what happens to existing executions and competing reinitialization requests. We have not established whether new
+execution requests are held, rejected, or handled another way.
+Already captured
+I would not create additional requirements for these subjects because they are already addressed:
+- Isolated execution contexts.
+- Concurrent execution through one library instance.
+- Multiple independent Python runtime environments.
+- Explicit runtime identifiers and validation.
+- Independent runtime initialization and partial success.
+- Python execution errors versus process-management errors.
+- Runtime state and failure isolation.
+- Resource ownership and cleanup.
+- Synchronous execution and result retrieval.
+- Runtime configuration immutability.
+- Active executions retaining their assigned configuration.
+- Complete replacement during reinitialization.
+- Most recent reinitialization request taking precedence.
+
+From OpenAI:
+My recommendation: These five items should be reviewed and captured before we declare the v2.0.0 requirements documentation complete. I
+would address them individually, starting with the public execution API, without turning this into an implementation plan or expanding
+the scope beyond the decisions we've actually made.
