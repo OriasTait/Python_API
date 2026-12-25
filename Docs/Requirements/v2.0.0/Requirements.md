@@ -256,15 +256,6 @@ The following decisions were established but are not explicitly documented in th
 - The two methods use the same underlying execution infrastructure.
 This belongs in a requirement defining the library's execution interface.
 
-1. Centralized process management
-This was one of the architectural discoveries behind the v2.0.0 redesign.
-
-The current requirements address individual execution contexts, process information, and resource cleanup. However, they do not
-explicitly establish the responsibility for centrally managing and tracking the Python processes created by concurrent executions.
-
-I believe this still needs a requirement, particularly because process management interacts with execution isolation, concurrency,
-and reinitialization.
-
 1. Execution lifecycle ownership
 We established that:
 - The consuming application manages its asynchronous tasks.
