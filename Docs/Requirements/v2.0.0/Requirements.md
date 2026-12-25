@@ -1,11 +1,23 @@
 # Version 2.0.0
-In review of the current solution, the following requirements have been identified for version 2.0.0:
+In review of the current solution, the following modifications have been identified for improving the library's
+ability to support concurrent Python execution requests and multiple Python runtime environments.
+
+# Design Principles and Constraints
+This section records architectural decisions and boundaries that apply across multiple requirements. It helps
+prevent future design or implementation work from contradicting decisions already made.
+
+For example, the non-interactive execution model belongs there:
+Python_API is designed for independent, non-interactive Python execution. Python code and scripts perform their
+assigned operations and return results through standard output, standard error, and the process exit code. Continuous
+progress reporting, interactive input, and ongoing communication between the Python process and consuming application
+are outside the intended scope.
 
 # REQ-2.0.0-001 — Isolated Execution Contexts
 
 The library shall maintain an independent execution context for each Python execution request.
 
-The context shall contain the information necessary to execute that request and retain its results independently of other executions.
+The context shall contain the information necessary to execute that request and retain its results independently
+of other executions.
 
 This includes:
 - Execution type (Code or Script).
@@ -107,6 +119,21 @@ code or script.
 Rationale: Establish clear resource ownership between the library and consuming application, preventing the library from assuming
 responsibility for resources outside its control.
 
+
+# REQ-2.0.0-009 — Synchronous Execution and Result Retrieval
+The library shall execute each Python code or script request synchronously. The execution method shall not return control to the
+calling thread until the associated Python process has completed.
+
+Upon completion, the library shall make the following execution results available to the consuming application:
+- Standard output.
+- Standard error.
+- Exit code.
+- Execution status.
+The library shall support concurrent execution requests through separate calls initiated by the consuming application.
+
+Rationale: Provide a predictable execution model in which each request completes independently and returns its results to the
+consuming application.
+
 # There are additional concerns we need to examine, including:
 - Shared Environment Configuration: Initialization and management of PYTHONHOME and PYTHONPATH when multiple executions are active.
 - Execution Lifecycle: How each request progresses from submission through completion or failure.
@@ -114,3 +141,4 @@ responsibility for resources outside its control.
 - Failure Isolation: Ensuring a failed execution does not unnecessarily prevent other executions from proceeding.
 - Library Initialization: How the single shared instance establishes and maintains its initialized state.
 - Error Handling: How the library handles errors and exceptions, including those that occur during concurrent executions.
+- Process management: How does the library manage multiple active processes, including their completion and disposal?
