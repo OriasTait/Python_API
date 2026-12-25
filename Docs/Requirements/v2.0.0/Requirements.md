@@ -162,19 +162,18 @@ Rationale: Provide a predictable execution model in which each request completes
 consuming application, allowing the application to associate those results with its corresponding task.
 
 # REQ-2.0.0-010 — Execution Failure Isolation
-The library shall isolate execution failures to the affected execution request or Python runtime.
-- Python execution errors shall not prevent unrelated executions from proceeding.
-- Process-management errors shall not automatically invalidate unrelated executions.
-- Runtime availability failures shall affect only the associated runtime.
+
+The library shall isolate failures so that a failure affecting one execution request or Python runtime does not prevent unrelated
+executions using other usable runtimes from proceeding.
+
 - The overall library shall remain initialized while at least one configured Python runtime remains usable.
 - When all configured Python runtimes become unavailable, the overall library state shall change to an unsuccessful state.
-- When an execution request targets an unavailable runtime, the request shall be rejected without attempting execution.
-- The error information shall identify the requested runtime as unavailable.
+- When an execution request targets an unavailable runtime, the error information shall identify the requested runtime as unavailable.
 - When all configured runtimes are unavailable, the error information shall additionally indicate that no configured Python
   runtime remains usable.
 
-Rationale: Preserve independent execution while ensuring that individual runtime failures and overall library availability
-are accurately represented to the consuming application.
+Rationale: Preserve independent execution while ensuring that the overall library availability is accurately represented to the
+consuming application.
 
 # REQ-2.0.0-011 — Independent Runtime Initialization
 The library shall initialize and validate each configured Python runtime independently.
