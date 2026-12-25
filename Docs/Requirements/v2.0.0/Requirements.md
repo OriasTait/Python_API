@@ -119,26 +119,88 @@ code or script.
 Rationale: Establish clear resource ownership between the library and consuming application, preventing the library from assuming
 responsibility for resources outside its control.
 
-
 # REQ-2.0.0-009 — Synchronous Execution and Result Retrieval
-The library shall execute each Python code or script request synchronously. The execution method shall not return control to the
-calling thread until the associated Python process has completed.
+The library shall execute each Python code or script request synchronously. The execution method shall not return control to the calling
+thread until the associated Python process has completed.
 
-Upon completion, the library shall make the following execution results available to the consuming application:
+Upon completion, the execution method shall return the results associated with that specific execution to the consuming application,
+including:
 - Standard output.
 - Standard error.
 - Exit code.
 - Execution status.
+
+The results returned by an execution method shall remain independent of all other execution requests.
+
 The library shall support concurrent execution requests through separate calls initiated by the consuming application.
 
-Rationale: Provide a predictable execution model in which each request completes independently and returns its results to the
-consuming application.
+Rationale: Provide a predictable execution model in which each request completes independently and returns its own results to the
+consuming application, allowing the application to associate those results with its corresponding task.
+
+# REQ-2.0.0-010 — Execution Failure Isolation
+The library shall isolate execution failures to the affected execution request or Python runtime.
+- Python execution errors shall not prevent unrelated executions from proceeding.
+- Process-management errors shall not automatically invalidate unrelated executions.
+- Runtime availability failures shall affect only the associated runtime.
+- The overall library shall remain initialized while at least one configured Python runtime remains usable.
+- When all configured Python runtimes become unavailable, the overall library state shall change to an unsuccessful state.
+- When an execution request targets an unavailable runtime, the request shall be rejected without attempting execution.
+- The error information shall identify the requested runtime as unavailable.
+- When all configured runtimes are unavailable, the error information shall additionally indicate that no configured Python
+  runtime remains usable.
+
+Rationale: Preserve independent execution while ensuring that individual runtime failures and overall library availability
+are accurately represented to the consuming application.
+
+# REQ-2.0.0-011 — Independent Runtime Initialization
+The library shall initialize and validate each configured Python runtime independently.
+- Each configured runtime shall maintain its own initialization state.
+- A runtime that passes validation shall be marked as successfully initialized.
+- A runtime that fails validation shall be marked as unsuccessful.
+- Failure to initialize one runtime shall not prevent other configured runtimes from initializing successfully.
+- The overall library shall initialize successfully if at least one configured runtime is successfully initialized.
+- If no configured runtimes initialize successfully, the overall library shall enter an unsuccessful state.
+
+Rationale: Allow consuming applications to bundle multiple Python runtimes without requiring every configured runtime to be
+available for the library to operate.
+
+# REQ-2.0.0-012 — Runtime Configuration Immutability
+The library shall require reinitialization to apply changes to its configured Python runtimes.
+
+This includes:
+- Adding a runtime.
+- Removing a runtime.
+- Changing a runtime's location.
+- Refreshing or revalidating existing runtime configurations.
+Runtime configuration changes shall not be applied dynamically to an initialized library instance.
+
+Rationale: Maintain predictable runtime configuration and prevent changes to available environments while the library is
+managing executions.
+
+# REQ-2.0.0-013 — Python Runtime Execution Validation
+During initialization, the library shall validate each configured Python runtime by:
+- Confirming the configured executable can be located.
+- Attempting to launch the executable.
+- Verifying that the executable starts successfully.
+- Verifying that the executable reports its Python version information.
+A runtime that fails any of these validation steps shall be marked as unsuccessful and shall not be used for execution.
+
+Rationale: Ensure that configured Python runtimes are operational, rather than relying solely on the existence of their executable
+files.
 
 # There are additional concerns we need to examine, including:
 - Shared Environment Configuration: Initialization and management of PYTHONHOME and PYTHONPATH when multiple executions are active.
 - Execution Lifecycle: How each request progresses from submission through completion or failure.
 - Resource Management: Ownership, cleanup, and disposal of individual processes and their associated resources.
 - Failure Isolation: Ensuring a failed execution does not unnecessarily prevent other executions from proceeding.
-- Library Initialization: How the single shared instance establishes and maintains its initialized state.
-- Error Handling: How the library handles errors and exceptions, including those that occur during concurrent executions.
 - Process management: How does the library manage multiple active processes, including their completion and disposal?
+
+Remaining areas to examine
+1. Execution input
+- Confirm that inline code and script execution remain separate public methods.
+- Confirm existing script argument support is retained.
+1. Process execution failures
+- Distinguish Python errors from failures in the .NET process-management operations.
+- Ensure each failure is returned with the corresponding execution results.
+1. Runtime validation
+- Establish exactly what constitutes a valid bundled runtime, beyond checking whether the executable exists.
