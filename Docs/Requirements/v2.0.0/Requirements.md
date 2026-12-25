@@ -256,15 +256,7 @@ The following decisions were established but are not explicitly documented in th
 - The two methods use the same underlying execution infrastructure.
 This belongs in a requirement defining the library's execution interface.
 
-1. Execution-specific environment configuration
-REQ-003 establishes environment-variable isolation, but it does not fully specify the configuration contract.
-
-We established that:
-- The consuming application supplies the environment-variable configuration for each execution.
-- Variables such as PYTHONHOME and PYTHONPATH are applied to the associated Python process.
-- The configuration must not modify the environment of the library or other executions.
-The requirement should explicitly cover who supplies the configuration and how it is associated with an execution request.
-3. Centralized process management
+1. Centralized process management
 This was one of the architectural discoveries behind the v2.0.0 redesign.
 
 The current requirements address individual execution contexts, process information, and resource cleanup. However, they do not
