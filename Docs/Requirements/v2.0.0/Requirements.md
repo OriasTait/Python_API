@@ -248,6 +248,19 @@ The library shall expose separate public methods for executing inline Python cod
 - Run_Script() shall support optional arguments passed to the Python script.
 - Both methods shall use the same underlying execution infrastructure and execution management.
 
+# REQ-2.0.0-016 — Execution Lifecycle Ownership
+The consuming application shall retain responsibility for managing the lifecycle of tasks that initiate Python_API execution
+methods.
+- Python_API execution methods shall remain synchronous.
+- The consuming application shall initiate and manage its asynchronous tasks.
+- The consuming application shall be responsible for deciding when an execution task should be stopped.
+- The consuming application may request the operating system to terminate the task using its operating system task identifier.
+- Termination by the operating system shall stop the associated Python_API execution and Python process.
+- Python_API shall not provide a separate task cancellation or process termination mechanism.
+
+Rationale: Keep task lifecycle and termination decisions under the control of the consuming application and operating system
+rather than expanding Python_API's responsibilities.
+
 # Requirements and decisions still to capture
 1. Public execution API
 The following decisions were established but are not explicitly documented in the requirements:
