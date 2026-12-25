@@ -67,6 +67,7 @@ Rationale: Allow consuming applications to distribute the Python runtimes they r
 install Python or other third-party applications.
 
 # REQ-2.0.0-005 — Runtime Configuration and Selection
+
 The library shall support configuring multiple Python runtimes during a single initialization.
 
 The consuming solution shall define:
@@ -76,27 +77,31 @@ The consuming solution shall define:
 - Which runtime is required for each Python execution request.
 
 During initialization, the library shall:
-- Accept the runtime definitions supplied by the consuming solution.
+- Accept the complete collection of runtime definitions supplied by the consuming solution.
 - Validate the configured runtime locations.
 - Make the validated runtimes available for subsequent execution requests.
+- Replace any previously initialized runtime configuration with the newly supplied configuration.
 
-For each execution request:
-- The consuming application shall identify the configured runtime to use when multiple runtimes are available.
-- When only one runtime is configured, omitting the identifier is permitted. It does not mean an explicitly supplied but invalid
-  identifier can be ignored.
+Each initialization call shall define the complete desired runtime configuration. The consuming solution may configure a different
+number of runtimes during subsequent initialization calls.
+
+For each execution request, the consuming application shall identify the configured runtime to use.
 
 Rationale: Keep runtime versioning and distribution decisions under the control of the consuming solution, allowing the library to
 support different Python versions without requiring changes to its implementation.
 
+
 # REQ-2.0.0-006 — Runtime Selection Validation
 The library shall validate the runtime identifier supplied with each execution request.
-- If the identifier matches a configured runtime, execution may proceed using that runtime.
+- The runtime identifier shall always be explicitly supplied, even when only one runtime is configured.
+- If the identifier matches a successfully initialized runtime, execution may proceed using that runtime.
 - If the identifier does not match a configured runtime, the request shall be rejected.
-- If the identifier is omitted when multiple runtimes are configured, the request shall be rejected.
+- If the identifier matches a configured runtime that was not successfully initialized, the request shall be rejected.
 - The library shall not silently substitute another runtime.
 - Rejected requests shall not launch Python or execute the submitted code.
 
-Rationale: Ensure that Python code executes only with the runtime explicitly requested by the consuming application.
+Rationale: Ensure that Python code executes only with the runtime explicitly requested by the consuming application and that the
+requested runtime is available.
 
 # REQ-2.0.0-007 — Individual Runtime State Management
 The library shall maintain an independent initialization and execution state for each configured Python runtime.
@@ -188,14 +193,28 @@ A runtime that fails any of these validation steps shall be marked as unsuccessf
 Rationale: Ensure that configured Python runtimes are operational, rather than relying solely on the existence of their executable
 files.
 
-# There are additional concerns we need to examine, including:
-- Shared Environment Configuration: Initialization and management of PYTHONHOME and PYTHONPATH when multiple executions are active.
-- Execution Lifecycle: How each request progresses from submission through completion or failure.
-- Resource Management: Ownership, cleanup, and disposal of individual processes and their associated resources.
-- Failure Isolation: Ensuring a failed execution does not unnecessarily prevent other executions from proceeding.
-- Process management: How does the library manage multiple active processes, including their completion and disposal?
+# REQ-2.0.0-014 — Reinitialization and Active Executions
 
-Remaining areas to examine
+The library shall support reinitialization to replace its existing runtime configuration.
+
+Reinitialization shall:
+- Accept the complete collection of runtime definitions supplied by the consuming solution.
+- Wait until all active Python executions have completed before replacing the existing runtime configuration.
+- Allow active executions to complete using the runtime configuration assigned when they began.
+- Release the existing runtime configuration before initializing the replacement configuration.
+- Initialize and validate the runtime definitions supplied by the most recent reinitialization request.
+
+If multiple reinitialization requests are received while the library is waiting for active executions to complete:
+- Only the most recent request shall be retained for initialization.
+- Earlier pending requests shall be superseded and shall not be initialized.
+- The most recent request shall replace the complete runtime configuration; configurations shall not be merged.
+
+Only one runtime configuration shall be initialized and maintained by the library at a time.
+
+Rationale: Preserve active executions while preventing multiple runtime configurations from accumulating in memory. Allow consuming
+applications to replace their runtime configuration without requiring incremental configuration changes.
+
+# Remaining areas to examine
 1. Execution input
 - Confirm that inline code and script execution remain separate public methods.
 - Confirm existing script argument support is retained.
@@ -204,3 +223,11 @@ Remaining areas to examine
 - Ensure each failure is returned with the corresponding execution results.
 1. Runtime validation
 - Establish exactly what constitutes a valid bundled runtime, beyond checking whether the executable exists.
+
+# Outstanding documentation work
+1. Explicitly document separate Run_Code() and Run_Script() methods and retained script argument support.
+1. Document that each execution has its own Python runtime environment variables.
+1. Clarify in REQ-007 and REQ-010 that a process-management error makes the associated runtime unsuccessful, whereas a Python
+   code/script error does not invalidate the runtime.
+1. Finish documenting reinitialization in REQ-014.
+
