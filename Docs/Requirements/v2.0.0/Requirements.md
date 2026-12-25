@@ -233,7 +233,5 @@ Rationale: Preserve active executions while preventing multiple runtime configur
 applications to replace their runtime configuration without requiring incremental configuration changes.
 
 # Outstanding documentation work
-1. Clarify in REQ-007 and REQ-010 that a process-management error makes the associated runtime unsuccessful, whereas a Python
-   code/script error does not invalidate the runtime.
 1. Finish documenting reinitialization in REQ-014.
 
