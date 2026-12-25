@@ -226,6 +226,11 @@ If multiple reinitialization requests are received while the library is waiting 
 - Only the most recent request shall be retained for initialization.
 - Earlier pending requests shall be superseded and shall not be initialized.
 - The most recent request shall replace the complete runtime configuration; configurations shall not be merged.
+- Each reinitialization request shall contain the complete desired runtime configuration, including all changes the consuming
+  application intends to apply.
+- The consuming application shall ensure that the most recent request includes changes from any earlier superseded requests
+  that it still intends to retain.
+- The library shall not merge changes from superseded reinitialization requests into the most recent request.
 
 Only one runtime configuration shall be initialized and maintained by the library at a time.
 
