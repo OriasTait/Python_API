@@ -43,8 +43,11 @@ library instance for each operation.
 
 # REQ-2.0.0-003 — Independent Python Runtime Environments
 
-The library shall support concurrent execution requests using independently configured Python runtime environments, allowing each
-request to use a different Python version without affecting other executions.
+Each Python execution request shall use its own Python runtime environment-variable configuration. Environment variables required
+to locate and configure a Python runtime, including PYTHONHOME and PYTHONPATH, shall be supplied specifically to the associated
+Python process. These variables shall not be modified or shared through the library's process-wide environment.
+
+Changes to one execution's environment-variable configuration shall not affect other active or subsequent executions.
 
 Rationale: Allow consuming applications to execute Python operations using different runtime versions without requiring shared
 environment configuration, runtime coordination, or inter-execution dependency management.
