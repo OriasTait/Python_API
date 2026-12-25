@@ -117,13 +117,19 @@ Rationale: Ensure that Python code executes only with the runtime explicitly req
 requested runtime is available.
 
 # REQ-2.0.0-007 — Individual Runtime State Management
+
 The library shall maintain an independent initialization and execution state for each configured Python runtime.
+
 - Each runtime shall initially be validated during library initialization.
 - A runtime that passes validation shall be marked as successfully initialized.
 - Before executing code or a script, the library shall verify that the selected runtime remains available and usable.
-- If the selected runtime is no longer usable, its state shall change to an unsuccessful state.
-- The library shall reject execution requests targeting that runtime while it is in an unsuccessful state.
-- A runtime failure shall not automatically change the state of other configured runtimes or the overall library instance.
+- A Python code or script execution error shall be reported as a failure of the associated execution request and shall not, by
+  itself, change the runtime's state from successfully initialized.
+- A process-management error encountered while managing a Python process shall change the associated runtime's state to
+  unsuccessful.
+- If a runtime is determined to be no longer available or usable, its state shall change to unsuccessful.
+- The library shall reject execution requests targeting a runtime in an unsuccessful state.
+- A runtime state change shall not automatically change the state of other configured runtimes.
 
 Rationale: Ensure that the library does not attempt execution using a runtime that is no longer available, while preserving the
 availability of other configured runtimes.
