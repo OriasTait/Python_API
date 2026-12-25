@@ -237,6 +237,3 @@ Only one runtime configuration shall be initialized and maintained by the librar
 Rationale: Preserve active executions while preventing multiple runtime configurations from accumulating in memory. Allow consuming
 applications to replace their runtime configuration without requiring incremental configuration changes.
 
-# Outstanding documentation work
-1. Finish documenting reinitialization in REQ-014.
-
