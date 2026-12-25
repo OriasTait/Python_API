@@ -48,6 +48,8 @@ to locate and configure a Python runtime, including PYTHONHOME and PYTHONPATH, s
 Python process. These variables shall not be modified or shared through the library's process-wide environment.
 
 Changes to one execution's environment-variable configuration shall not affect other active or subsequent executions.
+- The consuming application shall supply the environment-variable configuration for each Python execution request.
+- Python_API shall apply the supplied configuration exclusively to the Python process associated with that execution request.
 
 Rationale: Allow consuming applications to execute Python operations using different runtime versions without requiring shared
 environment configuration, runtime coordination, or inter-execution dependency management.
