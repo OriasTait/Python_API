@@ -262,13 +262,6 @@ Rationale: Keep task lifecycle and termination decisions under the control of th
 rather than expanding Python_API's responsibilities.
 
 # Requirements and decisions still to capture
-1. Public execution API
-The following decisions were established but are not explicitly documented in the requirements:
-- Keep separate public methods: Run_Code() for inline Python code and Run_Script() for executing a script file.
-- Run_Script() supports optional script arguments.
-- The two methods use the same underlying execution infrastructure.
-This belongs in a requirement defining the library's execution interface.
-
 1. Execution lifecycle ownership
 We established that:
 - The consuming application manages its asynchronous tasks.
