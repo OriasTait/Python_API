@@ -55,8 +55,11 @@ This addresses a different concern from the first two requirements:
 1. REQ-2.0.0-003 — Independent Python Runtime Environments: Allow each request to use a different Python version without affecting
    other executions.
 
-# REQ-2.0.0-004 — Bundled Python Runtime Discovery and Selection
-The library shall identify and manage the Python runtime versions bundled with the consuming solution.
+# REQ-004 – Bundled Runtime Environment Discovery
+
+Python_API must be able to locate the configured Python runtime environments and determine whether each environment's Python
+executable can be launched. Python_API must not select or require a particular Python version. The consuming application is
+responsible for selecting the runtime environment for each execution request.
 
 For each execution request, the library shall:
 - Identify the Python versions available within the bundled runtimes.
@@ -68,7 +71,12 @@ install Python or other third-party applications.
 
 # REQ-2.0.0-005 — Runtime Configuration and Selection
 
-The library shall support configuring multiple Python runtimes during a single initialization.
+The consuming application must provide Python_API with the configuration for each Python runtime environment, including a unique
+identifier and the location of the environment. The consuming application must specify the runtime identifier to use for each
+execution request.
+
+Python_API must accept the complete runtime configuration, validate the configured locations, and make the available environments
+accessible for execution. Python_API must not select an environment based on its Python version.
 
 The consuming solution shall define:
 - The Python runtime versions to include with the solution.
@@ -82,17 +90,24 @@ During initialization, the library shall:
 - Make the validated runtimes available for subsequent execution requests.
 - Replace any previously initialized runtime configuration with the newly supplied configuration.
 
-Each initialization call shall define the complete desired runtime configuration. The consuming solution may configure a different
-number of runtimes during subsequent initialization calls.
+Each initialization call shall define the complete desired runtime configuration. The consuming solution may configure a
+different number of runtimes during subsequent initialization calls.
 
 For each execution request, the consuming application shall identify the configured runtime to use.
 
-Rationale: Keep runtime versioning and distribution decisions under the control of the consuming solution, allowing the library to
-support different Python versions without requiring changes to its implementation.
+Rationale: Keep runtime versioning and distribution decisions under the control of the consuming solution, allowing
+the library to support different Python versions without requiring changes to its implementation.
 
 
 # REQ-2.0.0-006 — Runtime Selection Validation
-The library shall validate the runtime identifier supplied with each execution request.
+
+Every execution request must include an explicit runtime identifier, even when only one runtime environment is configured.
+
+Python_API must resolve the supplied identifier to the corresponding configured runtime environment and verify that the
+environment was successfully initialized before launching an execution.
+
+If the identifier is unknown or the corresponding environment is unsuccessful, Python_API must reject the request. It must not
+select or substitute another runtime environment.
 - The runtime identifier shall always be explicitly supplied, even when only one runtime is configured.
 - If the identifier matches a successfully initialized runtime, execution may proceed using that runtime.
 - If the identifier does not match a configured runtime, the request shall be rejected.
