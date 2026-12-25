@@ -61,11 +61,6 @@ Python_API must be able to locate the configured Python runtime environments and
 executable can be launched. Python_API must not select or require a particular Python version. The consuming application is
 responsible for selecting the runtime environment for each execution request.
 
-For each execution request, the library shall:
-- Identify the Python versions available within the bundled runtimes.
-- Determine the Python version required for the execution.
-- Resolve the executable location for the selected version.
-
 Rationale: Allow consuming applications to distribute the Python runtimes they require without requiring end users to independently
 install Python or other third-party applications.
 
