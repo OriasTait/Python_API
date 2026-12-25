@@ -221,8 +221,6 @@ applications to replace their runtime configuration without requiring incrementa
 1. Process execution failures
 - Distinguish Python errors from failures in the .NET process-management operations.
 - Ensure each failure is returned with the corresponding execution results.
-1. Runtime validation
-- Establish exactly what constitutes a valid bundled runtime, beyond checking whether the executable exists.
 
 # Outstanding documentation work
 1. Explicitly document separate Run_Code() and Run_Script() methods and retained script argument support.
