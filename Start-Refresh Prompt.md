@@ -97,6 +97,9 @@ Before beginning the requested work, provide a concise report containing:
 5. **Outstanding Items:** Identify relevant incomplete work and unresolved questions.
 6. **Limitations or Conflicts:** Identify missing, inaccessible, or inconsistent information.
 
+Present the report using all six numbered sections, in the specified order. Do not combine sections or omit a section. If information
+for a section is unavailable, explicitly state that it could not be established and explain why.
+
 Do not claim to have retrieved or verified documents that were not actually accessed.
 
 ### 6. Verify Readiness
