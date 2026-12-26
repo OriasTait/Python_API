@@ -13,6 +13,7 @@
   </Folder>
   <Folder Name="/Docs/Solution Items/">
     <File Path="Project Conventions.md" />
+    <File Path="Project Status.md" />
     <File Path="Start-Refresh Prompt.md" />
   </Folder>
   <Folder Name="/Solution Items/">

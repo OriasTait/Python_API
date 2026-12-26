@@ -1,4 +1,4 @@
-# Start-Refresh Prompt
+# Start-Refresh Prompt — Branch Selection Test Draft
 
 ## Purpose
 
@@ -14,9 +14,22 @@ Use this prompt when:
 
 ## Instructions
 
-### 1. Locate the Project Entry Point
+### 1. Establish the Working Branch
 
-Locate and retrieve `Project Conventions.md` from the root directory of the solution.
+Before retrieving project documentation, establish which Git branch contains the version of the solution relevant to the requested work.
+
+- If the user explicitly identifies the branch, use that branch.
+- If the current project context reliably identifies the working branch, use it and report the branch being used.
+- If the working branch cannot be determined reliably, ask the user which branch to use before retrieving project documentation.
+- Do not automatically assume that `main`, `master`, or the repository's default branch is the correct branch.
+- Retrieve project documentation consistently from the selected branch. Do not combine documents from different branches unless explicitly authorized.
+- If the selected branch cannot be accessed, explain the limitation and request the necessary access or information.
+
+Report the selected branch as part of the context-restoration report.
+
+### 2. Locate the Project Entry Point
+
+Locate and retrieve `Project Conventions.md` from the root directory of the solution on the selected branch.
 
 This document is the authoritative entry point for project conventions and references to other authoritative project information.
 
@@ -24,7 +37,7 @@ Do not assume its contents or substitute information from conversational memory.
 
 If the document cannot be accessed, explain the limitation and request access to the document before proceeding.
 
-### 2. Identify and Retrieve Authoritative Project Information
+### 3. Identify and Retrieve Authoritative Project Information
 
 Use `Project Conventions.md` to identify the authoritative project references and their purposes.
 
@@ -44,7 +57,7 @@ Do not assume that a proposed or discussed change has been approved or implement
 
 **Current work status:**
 
-Check for `Project Status.md` in the solution root.
+Check for `Project Status.md` in the solution root on the selected branch.
 
 When resuming existing work, retrieve it to establish:
 - Current activity.
@@ -64,7 +77,7 @@ If `Project Status.md` does not exist:
 
 If the document exists but cannot be accessed, explain the limitation and request access rather than assuming its contents.
 
-### 3. Restore Project Context
+### 4. Restore Project Context
 
 Re-establish the solution's purpose, scope, current state, and relevant history from the authoritative project references.
 
@@ -72,19 +85,20 @@ Use conversation history only as supplementary context. It must not override doc
 
 Identify discrepancies between the documentation and conversation history rather than silently resolving them.
 
-### 4. Provide a Context-Restoration Report
+### 5. Provide a Context-Restoration Report
 
 Before beginning the requested work, provide a concise report containing:
 
-1. **References Retrieved:** Identify the authoritative documents successfully accessed.
-2. **Project Context:** Summarize the relevant purpose, scope, and current state.
-3. **Established Decisions:** Identify the approved decisions and conventions relevant to the work.
-4. **Outstanding Items:** Identify relevant incomplete work and unresolved questions.
-5. **Limitations or Conflicts:** Identify missing, inaccessible, or inconsistent information.
+1. **Working Branch:** Identify the selected Git branch.
+2. **References Retrieved:** Identify the authoritative documents successfully accessed.
+3. **Project Context:** Summarize the relevant purpose, scope, and current state.
+4. **Established Decisions:** Identify the approved decisions and conventions relevant to the work.
+5. **Outstanding Items:** Identify relevant incomplete work and unresolved questions.
+6. **Limitations or Conflicts:** Identify missing, inaccessible, or inconsistent information.
 
 Do not claim to have retrieved or verified documents that were not actually accessed.
 
-### 5. Verify Readiness
+### 6. Verify Readiness
 
 Before proceeding with development or design work:
 - Confirm which authoritative references were successfully retrieved.
@@ -96,7 +110,7 @@ Do not invent missing information or reopen settled decisions without a specific
 
 If essential information is unavailable, explain exactly what is missing and why it is needed.
 
-### 6. Maintain Authoritative Project Information
+### 7. Maintain Authoritative Project Information
 
 Project documentation must be maintained as an integral part of development and design work.
 
@@ -117,7 +131,7 @@ Project documentation must be maintained as an integral part of development and 
 
 Do not consider documentation maintenance complete until the changes have been applied and verified, or explicitly identified as outstanding.
 
-### 7. Maintain Current Work Status
+### 8. Maintain Current Work Status
 
 Use `Project Status.md` in the solution root directory to record current and unfinished work.
 
@@ -148,7 +162,7 @@ Update the status as work progresses, not only when a conversation ends.
 
 `Project Status.md` is a temporary working-state record. It must not become a permanent history or duplicate of finalized documentation.
 
-### 8. Resume Work
+### 9. Resume Work
 
 Once the relevant context has been restored and readiness established, continue with the user's requested work.
 
