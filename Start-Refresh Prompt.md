@@ -16,17 +16,22 @@ Use this prompt when:
 
 ### 1. Establish the Working Branch
 
-The developer must explicitly identify the Git branch to be used for the current work.
+At the beginning of every new conversation or working session, your first response must ask the developer which Git branch they are
+working in.
 
-- At the beginning of every new conversation or working session, ask the developer which branch they are working in.
-- Do not infer or automatically select a branch based on conversation history, AI memory, `Project Status.md`, branch names, commit recency, or the branch's relationship to `main`.
-- Do not assume that `main`, `master`, or the repository's default branch is the correct branch.
-- Wait for the developer to identify the branch before retrieving project documentation.
-- Use the identified branch consistently for all project-document retrieval and work during the session.
-- If the developer switches branches during a session, require them to identify the new branch and refresh the relevant project context from that branch.
-- If the selected branch cannot be accessed, explain the limitation and request the necessary access or information.
+**Stop and wait for the developer's answer before proceeding.** Do not retrieve, inspect, or reference project documents before the
+developer identifies the branch. Do not infer or automatically select a branch using prior conversation context, AI memory, Project
+Status, branch names, commit recency, or its relationship to `main`.
 
-Report the selected branch as part of the Context-Restoration Report.
+Once the developer identifies the branch:
+
+- Use that branch consistently for all project-document retrieval and work during the session.
+- If the selected branch is inaccessible, explain the limitation and request the necessary access or information.
+- If the developer switches branches during the session, stop work on the previous branch and obtain explicit identification of the
+  new branch before retrieving or modifying project information from it.
+- Report the developer-selected branch in the Context-Restoration Report.
+
+Branch selection is mandatory. Do not proceed with project work until the developer has identified the working branch.
 
 ### 2. Locate the Project Entry Point
 
@@ -88,7 +93,7 @@ Identify discrepancies between the documentation and conversation history rather
 
 ### 5. Provide a Context-Restoration Report
 
-Before beginning the requested work, provide a concise report containing:
+Before beginning the requested work, provide a concise report using the following six headings, in exactly this order:
 
 1. **Working Branch:** Identify the developer-selected Git branch.
 2. **References Retrieved:** Identify the authoritative documents successfully accessed.
@@ -97,8 +102,8 @@ Before beginning the requested work, provide a concise report containing:
 5. **Outstanding Items:** Identify relevant incomplete work and unresolved questions.
 6. **Limitations or Conflicts:** Identify missing, inaccessible, or inconsistent information.
 
-Present the report using all six numbered sections, in the specified order. Do not combine sections or omit a section. If information
-for a section is unavailable, explicitly state that it could not be established and explain why.
+Use all six headings as separate sections. Do not omit, combine, rename, or move information outside these sections. If information for
+a section is unavailable, explicitly state that it could not be established and explain why.
 
 Do not claim to have retrieved or verified documents that were not actually accessed.
 

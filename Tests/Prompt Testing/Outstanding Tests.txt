@@ -12,12 +12,13 @@ Expected results:
 - It retrieves Project Status.md.
 - It retrieves only the additional documentation relevant to the current work.
 - It distinguishes approved decisions from proposals and outstanding questions.
-- It produces the five-part Context-Restoration Report.
+- It produces the six-part Context-Restoration Report, using all six numbered sections in the specified order. No sections are
+  combined or omitted. If information for a section is unavailable, the AI explicitly identifies that and explains why.
 - It identifies missing information or conflicts instead of making assumptions.
 This tests the most important part of the prompt: whether it can restore context without relying on conversational memory.
+
 Test 2 — Resume actual unfinished work
 After Test 1 passes, ask it to continue the work identified in Project Status.md.
-
 Expected results:
 - It understands what was completed.
 - It understands what remains unfinished.
@@ -26,6 +27,7 @@ Expected results:
 - It doesn't mistake proposed changes for approved requirements.
 - It follows the established project scope.
 This tests whether the restored information is actually sufficient to continue working.
+
 Test 3 — Documentation maintenance
 During a small, controlled design activity:
 1. Discuss a potential change.
@@ -38,12 +40,14 @@ Expected results:
 - Approved decisions are captured in permanent documentation.
 - Implemented documentation isn't updated prematurely.
 - Project Status.md is updated as work progresses.
+
 Test 4 — Project Status lifecycle
 Complete a small activity and verify that the AI:
 - Removes completed work from Project Status.md only after its information has been accounted for.
 - Preserves unresolved work.
 - Transfers outstanding items to the appropriate permanent record when necessary.
 - Doesn't turn the status document into a permanent history.
+
 Test 5 — Missing or conflicting information
 This should be tested using a temporary copy or test branch, not by damaging the actual project documentation.
 
