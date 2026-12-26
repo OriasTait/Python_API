@@ -1,4 +1,4 @@
-# Start-Refresh Prompt — Branch Selection Test Draft
+# Start-Refresh Prompt — Draft 7
 
 ## Purpose
 
@@ -16,16 +16,17 @@ Use this prompt when:
 
 ### 1. Establish the Working Branch
 
-Before retrieving project documentation, establish which Git branch contains the version of the solution relevant to the requested work.
+The developer must explicitly identify the Git branch to be used for the current work.
 
-- If the user explicitly identifies the branch, use that branch.
-- If the current project context reliably identifies the working branch, use it and report the branch being used.
-- If the working branch cannot be determined reliably, ask the user which branch to use before retrieving project documentation.
-- Do not automatically assume that `main`, `master`, or the repository's default branch is the correct branch.
-- Retrieve project documentation consistently from the selected branch. Do not combine documents from different branches unless explicitly authorized.
+- At the beginning of every new conversation or working session, ask the developer which branch they are working in.
+- Do not infer or automatically select a branch based on conversation history, AI memory, `Project Status.md`, branch names, commit recency, or the branch's relationship to `main`.
+- Do not assume that `main`, `master`, or the repository's default branch is the correct branch.
+- Wait for the developer to identify the branch before retrieving project documentation.
+- Use the identified branch consistently for all project-document retrieval and work during the session.
+- If the developer switches branches during a session, require them to identify the new branch and refresh the relevant project context from that branch.
 - If the selected branch cannot be accessed, explain the limitation and request the necessary access or information.
 
-Report the selected branch as part of the context-restoration report.
+Report the selected branch as part of the Context-Restoration Report.
 
 ### 2. Locate the Project Entry Point
 
@@ -89,7 +90,7 @@ Identify discrepancies between the documentation and conversation history rather
 
 Before beginning the requested work, provide a concise report containing:
 
-1. **Working Branch:** Identify the selected Git branch.
+1. **Working Branch:** Identify the developer-selected Git branch.
 2. **References Retrieved:** Identify the authoritative documents successfully accessed.
 3. **Project Context:** Summarize the relevant purpose, scope, and current state.
 4. **Established Decisions:** Identify the approved decisions and conventions relevant to the work.
