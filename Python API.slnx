@@ -13,6 +13,7 @@
   </Folder>
   <Folder Name="/Solution Items/">
     <File Path="Docs/Development/Change Log.md" />
+    <File Path="Project Conventions.md" />
     <File Path="README.md" />
   </Folder>
   <Folder Name="/SRC/" />
