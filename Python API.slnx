@@ -35,6 +35,10 @@
     <Project Path="SRC/Shared/Python_API/Python_API.shproj" Id="c6eb148b-e3df-40cc-9ad0-9404d8e5080e" />
   </Folder>
   <Folder Name="/Tests/" />
+  <Folder Name="/Tests/Prompt Testing/">
+    <File Path="Tests/Prompt Testing/Outstanding Tests.txt" />
+    <File Path="Tests/Prompt Testing/Prompt Testing.txt" />
+  </Folder>
   <Folder Name="/Tests/Python_API NET Standard/">
     <Project Path="Tests/Python_API NET Standard/Python_API NET Standard.csproj" Id="027fca65-e97f-41a1-9996-99852acfd96a" />
   </Folder>
