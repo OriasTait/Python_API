@@ -36,6 +36,7 @@
   </Folder>
   <Folder Name="/Tests/" />
   <Folder Name="/Tests/Prompt Testing/">
+    <File Path="Tests/Prompt Testing/Observed Issues.txt" />
     <File Path="Tests/Prompt Testing/Outstanding Tests.txt" />
     <File Path="Tests/Prompt Testing/Prompt Testing.txt" />
   </Folder>

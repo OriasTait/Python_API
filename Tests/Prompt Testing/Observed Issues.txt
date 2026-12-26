@@ -1,0 +1,28 @@
+## Issue 1 — Information Outside the Six-Part Context-Restoration Report
+
+**Observed during:** Test 2 — Follow-up branch-selection and Project Status review  
+**Prompt version:** Draft 7  
+**Branch:** Optimization
+
+**Expected behavior:**
+
+All information in the Context-Restoration Report must appear within its six required sections. No additional report information
+should appear before or after those sections.
+
+**Observed behavior:**
+
+The AI produced all six sections in the correct order, but added a separate recommendation after the sixth section:
+
+> My recommendation: Make completing Docs/Requirements/v2.0.0/Process Flows.md the next task.
+
+The recommendation should have been included under **Outstanding Items**.
+
+**Assessment:**
+
+Partial compliance. The six-section structure was correct, but the instruction prohibiting information outside those sections was not
+fully followed.
+
+**Disposition:**
+
+Record for observation. Do not change Draft 7 yet. Determine whether the behavior recurs in subsequent testing before revising the
+prompt.
