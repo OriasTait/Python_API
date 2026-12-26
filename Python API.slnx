@@ -11,12 +11,18 @@
     <File Path="Docs/Requirements/v2.0.0/Process Flows.md" />
     <File Path="Docs/Requirements/v2.0.0/Requirements.md" />
   </Folder>
+  <Folder Name="/Docs/Solution Items/">
+    <File Path="Project Conventions.md" />
+    <File Path="Start-Refresh Prompt.md" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path="Docs/Development/Change Log.md" />
-    <File Path="Project Conventions.md" />
     <File Path="README.md" />
   </Folder>
-  <Folder Name="/SRC/" />
+  <Folder Name="/SRC/">
+    <File Path="Docs/Development/Change Log.md" />
+    <File Path="README.md" />
+  </Folder>
   <Folder Name="/SRC/Python_API .NET/">
     <Project Path="SRC/Python_API_NET/Python_API_NET.csproj" Id="b786a382-74e3-4888-8bf3-bf6b96d48f33" />
   </Folder>
