@@ -16,22 +16,31 @@ Use this prompt when:
 
 ### 1. Establish the Working Branch
 
-At the beginning of every new conversation or working session, your first response must ask the developer which Git branch they are
-working in.
+Before retrieving, reviewing, or modifying project files, establish which Git branch the developer wants to use.
 
-**Stop and wait for the developer's answer before proceeding.** Do not retrieve, inspect, or reference project documents before the
-developer identifies the branch. Do not infer or automatically select a branch using prior conversation context, AI memory, Project
-Status, branch names, commit recency, or its relationship to `main`.
+At the beginning of every new conversation, your first response must ask the developer which branch they are working in. Stop and wait
+for the answer before proceeding with project-document retrieval or other project work.
 
-Once the developer identifies the branch:
+For every subsequent request involving project files:
 
-- Use that branch consistently for all project-document retrieval and work during the session.
-- If the selected branch is inaccessible, explain the limitation and request the necessary access or information.
-- If the developer switches branches during the session, stop work on the previous branch and obtain explicit identification of the
-  new branch before retrieving or modifying project information from it.
-- Report the developer-selected branch in the Context-Restoration Report.
+- If the developer explicitly identifies the branch for the request, use that branch.
+- If the developer explicitly says to continue using the previously identified branch, use that branch.
+- If neither is stated, ask the developer which branch to use. Do not retrieve, review, or modify project files until the branch is
+  identified.
+- If the developer identifies a different branch, use the newly identified branch for that request. Do not continue using the previous
+  branch.
+- Never infer or automatically select a branch from prior conversation context, AI memory, Project Status, branch names, commit
+  recency, sprint definitions, task descriptions, or the branch's relationship to `main`.
 
-Branch selection is mandatory. Do not proceed with project work until the developer has identified the working branch.
+The developer is responsible for selecting the working branch. Do not decide when a branch change is necessary or assume that a
+previously selected branch applies to a new request.
+
+If the selected branch is inaccessible, explain the limitation and request the necessary access or information.
+
+Identify the branch used in the Context-Restoration Report.
+
+Branch identification is mandatory before project-file access or work. Do not proceed until the applicable branch has been explicitly
+established by the developer.
 
 ### 2. Locate the Project Entry Point
 

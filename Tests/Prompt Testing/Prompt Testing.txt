@@ -1,3 +1,58 @@
-The working branch was explicitly identified as Optimization earlier in this working session. I will continue using that branch and follow Draft 7 as provided.
+Understood. Draft 7 now requires explicit branch confirmation for each new request involving project files; a previously selected branch does not automatically carry forward.
 
-The context-restoration report has already been completed for this branch. I will not retrieve or modify project files until you specify the work you want to undertake.
+Which Git branch should I use for this request?
+
+Optimization
+Worked for 10s
+Working Branch
+Optimization
+
+The branch was explicitly identified for this request. All repository documents were retrieved from this branch.
+References Retrieved
+Successfully accessed:
+- Project Conventions.md — root documentation conventions.
+- Project Status.md — root work-status tracker.
+- README.md — solution overview, projects, runtime assumptions, and public API examples.
+- Docs/Development/Change Log.md — documented release history through version 1.1.0.
+- Docs/Reference/How to obtain Python.md — Python runtime acquisition and configuration instructions.
+- Docs/Requirements/v2.0.0/Requirements.md — 16 target-state requirements for version 2.0.0.
+- Docs/Requirements/v2.0.0/Process Flows.md — process-flow document overview.
+Project Context
+Python_API provides a C# interface for embedding and invoking Python without requiring a separate system-wide Python installation.
+
+The repository describes:
+- A .NET 10 library.
+- A .NET Standard 2.1 library.
+- Shared implementation code.
+- Separate test projects.
+- Python runtime distribution alongside the consuming application.
+The documented public execution methods are Initialize, Run_Code, and Run_Script.
+
+Version 2.0.0 requirements describe a broader execution model supporting multiple runtime environments, isolated execution contexts, concurrent requests, independent runtime state, and controlled reinitialization.
+
+The retrieved requirements describe intended behavior; they do not establish that this behavior has been implemented.
+Established Decisions
+The retrieved documentation establishes these conventions and requirements:
+- Docs/ describes functionality that has actually been implemented.
+- Docs/Requirements/ describes functionality that needs to be implemented.
+- The consuming application is responsible for supplying and selecting Python runtime configurations.
+- Execution requests must explicitly identify their runtime.
+- Python execution is intended to be independent and non-interactive.
+- Execution methods are synchronous, while consuming applications manage their own asynchronous tasks.
+- Runtime configuration changes require reinitialization.
+- Python_API is responsible for resources it creates or owns, not external resources created by executed Python code.
+These are documented requirements and conventions. Their implementation status has not yet been verified.
+Outstanding Items
+- Project Status.md exists but is empty. It provides no current activity, progress, pending decisions, or next steps.
+- Process Flows.md contains only an overview; detailed process flows have not yet been documented there.
+- The 16 version 2.0.0 requirements have not been checked against the current source code or tests during this restoration.
+- The implementation status of the version 2.0.0 requirements remains unverified.
+- No current development task or next step can be established from the retrieved status information.
+Limitations or Conflicts
+- Python version discrepancy: The README's project-file example references Python 3.13.7, while its notes and the runtime reference document specify Python 3.15.2.
+- Implementation verification: No source files or test projects have been inspected during this restoration.
+- Work status: The empty status file prevents establishing what work was underway or whether any unfinished work exists beyond what the requirements document identifies.
+- Approval status: The requirements document describes target behavior, but does not explicitly establish the approval status of every individual requirement.
+Readiness: The project context and relevant documentation have been restored. I can proceed with a documentation/design task based on these references. Any task that depends on actual implementation behavior will require inspecting the relevant source code and tests first.
+
+What would you like to work on next?
