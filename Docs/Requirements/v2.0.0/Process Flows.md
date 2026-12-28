@@ -33,3 +33,12 @@ This document describes the process flows for the Python_API library.  This incl
 ### Result
 
 The consuming application receives the overall initialization result and can subsequently submit execution requests using successfully initialized runtimes.
+
+## Flow 2 — Execution Request, document the behavior without prescribing the unresolved implementation:
+1. The consumer submits an execution request.
+2. The library determines which configured environment to use:
+   - If one environment is configured, it uses that environment.
+   - If multiple environments are configured, it uses the environment identified by the consumer.
+3. The library verifies that the selected environment is available and usable.
+4. The library proceeds with execution using the supplied Python code or script and any parameters.
+

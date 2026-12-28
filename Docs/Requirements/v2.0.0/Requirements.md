@@ -93,11 +93,17 @@ During initialization, the library shall:
 Each initialization call shall define the complete desired runtime configuration. The consuming solution may configure a
 different number of runtimes during subsequent initialization calls.
 
-For each execution request, the consuming application shall identify the configured runtime to use.
+For each execution request:
+- When only one runtime environment is configured, Python_API shall use that environment without requiring the consuming application to identify it.
+- When multiple runtime environments are configured, the consuming application shall identify which environment to use for each execution request.
 
 Rationale: Keep runtime versioning and distribution decisions under the control of the consuming solution, allowing
 the library to support different Python versions without requiring changes to its implementation.
 
+## Open Decision — Environment Identification
+
+Determine how the consuming application identifies a configured environment when multiple environments are available, and how the
+library maps that identification to the corresponding initialized environment.
 
 # REQ-2.0.0-006 — Runtime Selection Validation
 
