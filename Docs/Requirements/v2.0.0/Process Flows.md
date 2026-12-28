@@ -15,9 +15,11 @@ flowchart TD
   %% The Call to Initialize() is made by the consuming application
   A["Initialize()"] --> B{Validate configuration}
 
+  %% The library validates the supplied configuration
   B -->|Valid| C[Initialize runtimes concurrently]
   B -->|Invalid| D[Return error to consumer]
 
+  %% The library initializes all configured runtimes concurrently
   C --> E{Runtime initialization results}
   E -->|At least one successful| F[Make successful runtimes available]
   E -->|All failed| G[Return error to consumer]
@@ -74,6 +76,7 @@ flowchart TD
   H --> J["Return error information </br> to consumer"]
 ```
 
+### Process
 
 1. The consumer submits an execution request.
 2. The library determines which configured environment to use:
@@ -82,3 +85,6 @@ flowchart TD
 3. The library verifies that the selected environment is available and usable.
 4. The library proceeds with execution using the supplied Python code or script and any parameters.
 
+### Result
+
+The consumer receives the execution result or error information, depending on the outcome of the execution request.
