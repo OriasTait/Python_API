@@ -94,8 +94,10 @@ Each initialization call shall define the complete desired runtime configuration
 different number of runtimes during subsequent initialization calls.
 
 For each execution request:
-- When only one runtime environment is configured, Python_API shall use that environment without requiring the consuming application to identify it.
-- When multiple runtime environments are configured, the consuming application shall identify which environment to use for each execution request.
+- When only one runtime environment is configured, Python_API shall use that environment without requiring the consuming application to
+  identify it.
+- When multiple runtime environments are configured, the consuming application shall identify which environment to use for each
+  execution request.
 
 Rationale: Keep runtime versioning and distribution decisions under the control of the consuming solution, allowing
 the library to support different Python versions without requiring changes to its implementation.
@@ -114,11 +116,12 @@ environment was successfully initialized before launching an execution.
 
 If the identifier is unknown or the corresponding environment is unsuccessful, Python_API must reject the request. It must not
 select or substitute another runtime environment.
-- The runtime identifier shall always be explicitly supplied, even when only one runtime is configured.
-- If the identifier matches a successfully initialized runtime, execution may proceed using that runtime.
-- If the identifier does not match a configured runtime, the request shall be rejected.
-- If the identifier matches a configured runtime that was not successfully initialized, the request shall be rejected.
-- The library shall not silently substitute another runtime.
+- When one runtime environment is configured, Python_API shall resolve the request to that environment without requiring an identifier.
+- When multiple runtime environments are configured, Python_API shall resolve the consumer's environment selection to the corresponding
+  configured runtime.
+- Python_API shall verify that the selected runtime was successfully initialized before launching execution.
+- If the selected environment cannot be resolved or was not successfully initialized, Python_API shall reject the request.
+- Python_API shall not silently substitute another runtime.
 - Rejected requests shall not launch Python or execute the submitted code.
 
 Rationale: Ensure that Python code executes only with the runtime explicitly requested by the consuming application and that the
