@@ -10,6 +10,19 @@ This document describes the process flows for the Python_API library.  This incl
 
 **Precondition:** The consuming application has supplied the complete collection of runtime definitions.
 
+```mermaid
+flowchart TD
+  %% The Call to Initialize() is made by the consuming application
+  A["Initialize()"] --> B{Validate configuration}
+
+  B -->|Valid| C[Initialize runtimes concurrently]
+  B -->|Invalid| D[Return error to consumer]
+
+  C --> E{Runtime initialization results}
+  E -->|At least one successful| F[Make successful runtimes available]
+  E -->|All failed| G[Return error to consumer]
+```
+
 ### Process
 
 1. The consuming application calls `Initialize()` and supplies the complete runtime configuration.
@@ -35,6 +48,33 @@ This document describes the process flows for the Python_API library.  This incl
 The consuming application receives the overall initialization result and can subsequently submit execution requests using successfully initialized runtimes.
 
 ## Flow 2 — Execution Request, document the behavior without prescribing the unresolved implementation:
+
+```mermaid
+flowchart TD
+  %% The Call to Execute() is made by the consuming application
+  A["Run_Code()"] --> C{Determine which </br> environment to use}
+  B["Run_Script()"] --> C{Determine which </br> environment to use}
+
+  %% The library determines which configured environment to use
+  C -->|One environment configured| D[Use that environment]
+  C -->|Multiple environments configured| E[Use environment identified by consumer]
+
+  %% The library verifies that the selected environment is available and usable
+  D --> F{Verify selected environment availability}
+  E --> F{Verify selected environment availability}
+
+  %% The library proceeds with execution using the supplied Python code or script and any parameters
+  F --> G["Proceed with execution"]
+  F --> H["Unavailable or unusable"]
+
+  %% Execution proceeds with the supplied Python code or script and any parameters
+  G --> I["Return execution result </br> to consumer"]
+
+  %% Execution cannot proceed due to unavailable or unusable environment
+  H --> J["Return error information </br> to consumer"]
+```
+
+
 1. The consumer submits an execution request.
 2. The library determines which configured environment to use:
    - If one environment is configured, it uses that environment.
