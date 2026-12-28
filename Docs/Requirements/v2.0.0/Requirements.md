@@ -185,6 +185,7 @@ The library shall initialize and validate each configured Python runtime indepen
 - Failure to initialize one runtime shall not prevent other configured runtimes from initializing successfully.
 - The overall library shall initialize successfully if at least one configured runtime is successfully initialized.
 - If no configured runtimes initialize successfully, the overall library shall enter an unsuccessful state.
+- The library shall initialize configured Python runtimes concurrently rather than sequentially.
 
 Rationale: Allow consuming applications to bundle multiple Python runtimes without requiring every configured runtime to be
 available for the library to operate.
