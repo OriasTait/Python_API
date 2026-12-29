@@ -35,12 +35,14 @@ flowchart TD
 1. Call Initialize(): The consuming application calls `Initialize()` and supplies the complete runtime configuration.
 
 2. Validate Configuration: The library accepts and validates the supplied configuration.
-   - The configured location identifies the Python executable and associated resources.
-   - The executable can be launched.
-   - A basic script or code can execute successfully.
-   - Relative and absolute paths are both permitted.
-   - The library resolves each location to its actual path.
-   - No two configured environments may resolve to the same location.
+   - Location of environment
+     - The configured location identifies the Python executable and associated resources.
+     - The library resolves each location to its actual path.
+     - Relative and absolute paths are both permitted.
+     - No two configured environments may resolve to the same location.
+   - Validation of the environment
+     - The executable can be launched.
+     - A basic script or code can execute successfully.
 
 3. The library initiates initialization of all configured Python runtimes concurrently.
    - Each runtime is initialized independently.
