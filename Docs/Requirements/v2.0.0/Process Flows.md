@@ -17,12 +17,17 @@ flowchart TD
 
   %% The library validates the supplied configuration
   B -->|Valid| C[Initialize runtimes concurrently]
-  B -->|Invalid| D[Return error to consumer]
+  B -->|Invalid| D[Obtain error information]
 
   %% The library initializes all configured runtimes concurrently
   C --> E{Runtime initialization results}
   E -->|At least one successful| F[Make successful runtimes available]
-  E -->|All failed| G[Return error to consumer]
+  E -->|All failed| G[Make failed runtimes unavailable]
+
+  %% Return the overall initialization result to the consuming application
+  D --> H["Return overall initialization result to consumer"]
+  F --> H["Return overall initialization result to consumer"]
+  G --> H["Return overall initialization result to consumer"]
 ```
 
 ### Process
@@ -69,11 +74,9 @@ flowchart TD
   F --> G["Proceed with execution"]
   F --> H["Unavailable or unusable"]
 
-  %% Execution proceeds with the supplied Python code or script and any parameters
+  %% Return execution result </br> to consumer
   G --> I["Return execution result </br> to consumer"]
-
-  %% Execution cannot proceed due to unavailable or unusable environment
-  H --> J["Return error information </br> to consumer"]
+  H --> I["Return error information </br> to consumer"]
 ```
 
 ### Process
