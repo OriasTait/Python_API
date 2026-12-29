@@ -21,8 +21,8 @@ flowchart TD
 
   %% The library initializes all configured runtimes concurrently
   C --> E{Runtime initialization results}
-  E -->|At least one successful| F[Make successful runtimes available]
-  E -->|All failed| G[Make failed runtimes unavailable]
+  E -->|At least one successful| F[Make successful </br> runtimes available]
+  E -->|All failed| G[Make failed runtimes </br> unavailable]
 
   %% Return the overall initialization result to the consuming application
   D --> H["Return overall initialization result to consumer"]
@@ -54,7 +54,7 @@ flowchart TD
 
 The consuming application receives the overall initialization result and can subsequently submit execution requests using successfully initialized runtimes.
 
-## Flow 2 — Execution Request, document the behavior without prescribing the unresolved implementation:
+## Flow 2 — Execution Request, document the behavior without prescribing the unresolved implementation
 
 ```mermaid
 flowchart TD
