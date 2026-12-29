@@ -13,7 +13,7 @@ This document describes the process flows for the Python_API library.  This incl
 ```mermaid
 flowchart TD
   %% The Call to Initialize() is made by the consuming application
-  A["Call Initialize()"] --> B{Validate configuration}
+  A["Call Initialize()"] --> B{Validate Configuration}
 
   %% The library validates the supplied configuration
   B -->|Valid| C[Initialize runtimes concurrently]
@@ -34,7 +34,7 @@ flowchart TD
 
 1. Call Initialize(): The consuming application calls `Initialize()` and supplies the complete runtime configuration.
 
-2. Validate configuration: The library accepts and validates the supplied configuration.
+2. Validate Configuration: The library accepts and validates the supplied configuration.
 
 3. The library initiates initialization of all configured Python runtimes concurrently.
    - Each runtime is initialized independently.
