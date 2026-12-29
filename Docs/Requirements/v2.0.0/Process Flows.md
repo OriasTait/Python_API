@@ -34,7 +34,7 @@ flowchart TD
 
 1. The consuming application calls `Initialize()` and supplies the complete runtime configuration.
 
-2. The library accepts and validates the supplied configuration.
+2. Validate configuration: The library accepts and validates the supplied configuration.
 
 3. The library initiates initialization of all configured Python runtimes concurrently.
    - Each runtime is initialized independently.
