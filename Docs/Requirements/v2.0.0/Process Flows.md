@@ -58,6 +58,10 @@ flowchart TD
    - Validation of the environment
      - The executable can be launched.
      - A basic script or code can execute successfully.
+   - Validation results (Environment Independent)
+     - Provided configuration is retained
+     - Validation results are retained
+     - Full error information is retained
 
 3. The library initiates initialization of all configured Python runtimes concurrently.
    - Each runtime is initialized independently.
