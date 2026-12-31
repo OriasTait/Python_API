@@ -50,7 +50,11 @@ flowchart TD
 1. Call Initialize(): The consuming application calls `Initialize()` and supplies the complete runtime configuration.
 
 2. Validate Configuration: The library accepts and validates the supplied configuration.
-   - Location of environment
+Each configured environment is validated independently. Validation of one environment must not depend on, or be prevented by, the
+validation outcome of another environment. Each environment follows its own validation path and maintains its own validation
+results.
+
+   - Location of Environment
      - The configured location identifies the Python executable and associated resources.
      - The library resolves each location to its actual path.
      - Relative and absolute paths are both permitted.
@@ -58,10 +62,18 @@ flowchart TD
    - Validation of the environment
      - The executable can be launched.
      - A basic script or code can execute successfully.
-   - Validation results (Environment Independent)
-     - Provided configuration is retained
-     - Validation results are retained
-     - Full error information is retained
+   - Validation Results
+     - The provided configuration is retained for each environment.
+     - The validation outcome is obtained and retained for each environment.
+     - Full error information is obtained and retained for environments that fail validation.
+     - Validation results are collected internally and are not returned to the consumer at this stage.
+
+Validation Outcomes:
+- Successful: The environment proceeds to runtime initialization.
+- Failure: The environment's error information is obtained and retained.
+
+Both outcomes may occur during the same configuration request when multiple environments are supplied. A failure in one environment
+does not prevent another environment from proceeding through successful validation.
 
 3. The library initiates initialization of all configured Python runtimes concurrently.
    - Each runtime is initialized independently.
