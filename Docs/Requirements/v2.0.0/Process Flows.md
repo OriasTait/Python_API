@@ -31,7 +31,7 @@ flowchart TD
   A["Call Initialize()"] --> B{Validate Configuration}
 
   %% The library validates the supplied configuration
-  B -->|Valid| C[Initialize runtimes concurrently]
+  B -->|Valid| C[Initialize Runtime <br/> Environments]
   B -->|Invalid| D[Obtain error information]
 
   %% The library initializes all configured runtimes concurrently
@@ -75,7 +75,7 @@ Validation Outcomes:
 Both outcomes may occur during the same configuration request when multiple environments are supplied. A failure in one environment
 does not prevent another environment from proceeding through successful validation.
 
-3. The library initiates initialization of all configured Python runtimes concurrently.
+3. Initialize Runtime Environments: The library initiates initialization of all configured Python runtimes concurrently.
    - Each runtime is initialized independently.
    - Each runtime is validated independently.
    - A failure initializing one runtime does not prevent initialization of the others.
