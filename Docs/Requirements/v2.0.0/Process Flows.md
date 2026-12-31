@@ -4,6 +4,21 @@ This document describes the process flows for the Python_API library.  This incl
 - How the library interacts with the Python interpreter
 - How the library manages the execution of Python code and scripts
 
+```mermaid
+flowchart TD
+  %% The consuming application interacts with the library through the public API
+  A["Consuming Application"] --> B["Python_API Library"]
+
+  %% The library interacts with the Python interpreter to execute code and scripts
+  B --> C["Python Interpreter"]
+
+  %% The library executes the Python code or scripts using the Python interpreter
+  C --> D["Execution of Python Code <br/> or Scripts"]
+
+  %% The library provides the results of execution back to the consuming application
+  D --> E["Execution Results"]
+```
+
 ## Flow 1 — Library Initialization
 
 **Purpose:** Initialize and validate the Python runtime environments supplied by the consuming application.
