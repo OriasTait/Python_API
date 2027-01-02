@@ -59,9 +59,11 @@ results.
      - The library resolves each location to its actual path.
      - Relative and absolute paths are both permitted.
      - No two configured environments may resolve to the same location.
+
    - Validation of the environment
      - The executable can be launched.
      - A basic script or code can execute successfully.
+
    - Validation Results
      - The provided configuration is retained for each environment.
      - The validation outcome is obtained and retained for each environment.
@@ -77,9 +79,12 @@ does not prevent another environment from proceeding through successful validati
 
 3. Initialize Runtime Environments: The library initiates initialization of all configured Python runtimes concurrently.
    - Each runtime is initialized independently.
-   - Each runtime is validated independently.
-   - A failure initializing one runtime does not prevent initialization of the others.
+   - Its validated, resolved location is stored in memory.
+   - That stored location is used for subsequent execution requests.
+   - No additional environment validation is performed.
    - The operating system is responsible for managing resource contention between concurrent initialization processes.
+
+---
 
 4. The library waits for all runtime initialization attempts to complete and collects their results.
 
